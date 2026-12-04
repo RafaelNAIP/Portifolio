@@ -64,6 +64,16 @@ export default function Home() {
             githubLink: 'https://github.com/RafaelNAIP/Monorepo-B2B-Multi-Tenant',
           }}
           />
+          <ProjectCard
+          cardProject={{
+            title: 'EasyBoardGame',
+            description: 'An open-source chatbot that answers board game rule questions using only the official rulebook, citing the section and page. Built test-first with Next.js and the Claude API, with prompt caching, a bring-your-own-key model, automated answer evals and a Portuguese/English interface',
+            logo: '/easyboardgame_preview.png',
+            tags: ['Next.js', 'TypeScript', 'Claude API', 'AI SDK', 'Vitest', 'i18n'],
+            projectLink: 'https://easyboardgamevercelapp.vercel.app/en',
+            githubLink: 'https://github.com/RafaelNAIP/EasyBoardGame',
+          }}
+          />
         </div>
         <footer className="border-t border-t-gray-300 h-20 lg:h-25 w-full mt-20 lg:mt-30 flex items-center justify-center px-4">
           <p className="text-sm lg:text-base text-center">© 2025 Rafael Mesquita. Built with Next.js and Tailwind CSS.</p>
