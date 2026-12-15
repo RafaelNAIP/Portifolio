@@ -23,7 +23,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <PortifolioHeader locale={locale} content={content} />
 
       <main id="content" tabIndex={-1} className="outline-none">
-        <Hero content={content} />
+        <Hero content={content} locale={locale} />
         <CaseStudy locale={locale} content={content} />
         <Projects content={content} />
         <Experience content={content} />

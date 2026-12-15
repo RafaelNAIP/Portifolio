@@ -5,17 +5,25 @@ export const siteName = "Rafael Mesquita";
 export const links = {
   linkedin: "https://www.linkedin.com/in/rafael-mesquita-9b8798193/",
   github: "https://github.com/RafaelNAIP",
-  resume: "/CV_Rafael_Mesquita.pdf",
+  resume: { en: "/Rafael_Mesquita_Resume_EN.pdf", pt: "/Rafael_Mesquita_CV_PT.pdf" },
   email: "rafael.diasmm2000@gmail.com",
 } as const;
 
 export const experience: ExperienceData[] = [
   {
+    id: "ilia",
+    company: "Ilia",
+    role: "Senior React Developer",
+    start: { year: 2026, month: 1 },
+    end: null,
+    highlights: [{ id: "ilia-flows" }, { id: "ilia-bff" }, { id: "ilia-ai" }],
+  },
+  {
     id: "qat",
     company: "QAT Global",
     role: "Mobile Developer",
     start: { year: 2023, month: 7 },
-    end: null,
+    end: { year: 2026, month: 1 },
     highlights: [
       { id: "qat-redux", metric: "35%" },
       { id: "qat-bugs", metric: "15+" },
@@ -32,7 +40,6 @@ export const experience: ExperienceData[] = [
     engagements: [
       { id: "engie-transmission", client: "Engie" },
       { id: "engie-pv", client: "Engie" },
-      { id: "digitro", client: "Digitro" },
       { id: "nestle", client: "Nestlé", metric: "90%" },
     ],
   },
@@ -89,6 +96,7 @@ export const projects: ProjectData[] = [
 
 /** Short names, used where a skill says where it was used. */
 export const placeNames: Record<string, string> = {
+  ilia: "Ilia",
   qat: "QAT Global",
   supero: "Supero",
   elev: "Elev",
@@ -127,13 +135,14 @@ export const skillGroups: SkillGroup[] = [
       { name: "RAG", usedIn: ["easyboardgame"] },
       { name: "Prompt caching", usedIn: ["easyboardgame"] },
       { name: "Evals", usedIn: ["easyboardgame"] },
+      { name: "GitHub Copilot", usedIn: ["ilia"] },
     ],
   },
   {
     id: "backend",
     skills: [
       { name: "Node.js", usedIn: ["elev", "yourview"] },
-      { name: "NestJS", usedIn: ["yourview"] },
+      { name: "NestJS", usedIn: ["ilia", "yourview"] },
       { name: "PostgreSQL", usedIn: ["elev", "easyboardgame", "yourview"] },
       { name: "Prisma", usedIn: ["monorepo"] },
       { name: "MongoDB", usedIn: ["monorepo"] },
@@ -146,11 +155,13 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "frontend",
     skills: [
-      { name: "React", usedIn: ["supero", "elev", "easyboardgame", "tower-defense"] },
+      { name: "React", usedIn: ["ilia", "supero", "elev", "easyboardgame", "tower-defense"] },
       { name: "Next.js", usedIn: ["supero", "easyboardgame", "monorepo"] },
-      { name: "TypeScript", usedIn: ["qat", "elev", "easyboardgame", "monorepo", "yourview", "tower-defense"] },
+      { name: "TypeScript", usedIn: ["ilia", "qat", "elev", "easyboardgame", "monorepo", "yourview", "tower-defense"] },
       { name: "Angular", usedIn: ["yourview"] },
       { name: "Redux", usedIn: ["qat", "elev"] },
+      { name: "Nx", usedIn: ["ilia", "yourview"] },
+      { name: "Module Federation", usedIn: ["ilia"] },
     ],
   },
   {
@@ -166,13 +177,13 @@ export const skillGroups: SkillGroup[] = [
     id: "quality",
     skills: [
       { name: "TDD/BDD", usedIn: ["supero", "easyboardgame", "monorepo", "yourview"] },
-      { name: "Jest", usedIn: ["qat", "supero"] },
+      { name: "Jest", usedIn: ["ilia", "qat", "supero"] },
       { name: "Vitest", usedIn: ["easyboardgame", "monorepo", "yourview", "tower-defense"] },
       { name: "React Testing Library", usedIn: ["supero"] },
       { name: "Cucumber", usedIn: ["supero"] },
       { name: "Playwright", usedIn: ["monorepo", "yourview"] },
       { name: "Mutation testing", usedIn: ["easyboardgame", "yourview"] },
-      { name: "Micro-frontends", usedIn: ["supero"] },
+      { name: "Micro-frontends", usedIn: ["ilia", "supero"] },
       { name: "Code review", usedIn: ["qat"] },
     ],
   },

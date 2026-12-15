@@ -19,7 +19,8 @@ test("Tower Defense tags and description", async ({ page }) => {
 });
 
 for (const [company, dates] of [
-  ["QAT Global", "Jul 2023 - Present"],
+  ["Ilia", "Jan 2026 - Present"],
+  ["QAT Global", "Jul 2023 - Jan 2026"],
   ["Supero", "Oct 2021 - Jul 2023"],
   ["Elev", "Sep 2020 - Oct 2021"],
 ] as const) {

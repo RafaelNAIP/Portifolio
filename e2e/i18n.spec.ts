@@ -37,7 +37,8 @@ test("Portuguese lives on /pt with lang, title and description", async ({ page }
 test("/pt keeps facts: dates, links and photo", async ({ page }) => {
   await page.goto("/pt");
   const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
-  expect(text).toContain("Jul 2023 - Atual");
+  expect(text).toContain("Jan 2026 - Atual");
+  expect(text).toContain("Jul 2023 - Jan 2026");
   expect(text).toContain("Out 2021 - Jul 2023");
   expect(text).toContain("Set 2020 - Out 2021");
   await expect(page.locator("header").getByRole("link", { name: /^github$/i })).toHaveAttribute("href", "https://github.com/RafaelNAIP");

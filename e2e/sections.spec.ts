@@ -41,8 +41,8 @@ for (const lang of ["en", "pt"] as const) {
       const cta = home.getByRole("link", { name: lang === "en" ? "See the projects" : "Ver os projetos" });
       await expect(cta).toHaveAttribute("href", "#easyboardgame");
       const resume = home.getByRole("link", { name: lang === "en" ? "Download resume" : "Baixar currículo" });
-      await expect(resume).toHaveAttribute("href", "/CV_Rafael_Mesquita.pdf");
-      await expect(resume).toHaveAttribute("download", /.*/);
+      await expect(resume).toHaveAttribute("href", lang === "en" ? "/Rafael_Mesquita_Resume_EN.pdf" : "/Rafael_Mesquita_CV_PT.pdf");
+      await expect(resume).toHaveAttribute("download", lang === "en" ? "Rafael_Mesquita_Resume_EN.pdf" : "Rafael_Mesquita_CV_PT.pdf");
       const board = home.locator("[data-board]");
       await expect(board).toHaveCount(1);
       await expect(board).toHaveAttribute("aria-hidden", "true");
@@ -188,11 +188,16 @@ test.describe("experience", () => {
     await page.goto("/");
     const s = section(page, "experience");
     const items = s.getByRole("article");
-    await expect(items).toHaveCount(3);
+    await expect(items).toHaveCount(4);
+
+    const ilia = items.filter({ hasText: "Ilia" });
+    await expect(ilia).toContainText("Senior React Developer");
+    await expect(ilia.getByText("Jan 2026 - Present", { exact: true })).toHaveCount(1);
+    await expect(ilia).toContainText("Module Federation");
 
     const qat = items.filter({ hasText: "QAT Global" });
     await expect(qat).toContainText("Mobile Developer");
-    await expect(qat.getByText("Jul 2023 - Present", { exact: true })).toHaveCount(1);
+    await expect(qat.getByText("Jul 2023 - Jan 2026", { exact: true })).toHaveCount(1);
     const qatText = (await qat.innerText()).replace(/\s+/g, " ");
     expect(qatText).toMatch(/35% faster/);
     expect(qatText).toMatch(/15\+ critical/);
@@ -201,7 +206,9 @@ test.describe("experience", () => {
     const supero = items.filter({ hasText: "Supero" });
     await expect(supero).toContainText("Software Development Engineer");
     await expect(supero.getByText("Oct 2021 - Jul 2023", { exact: true })).toHaveCount(1);
-    for (const client of ["Engie", "Digitro", "Nestlé"]) await expect(supero).toContainText(client);
+    for (const client of ["Engie", "Nestlé"]) await expect(supero).toContainText(client);
+    await expect(supero).not.toContainText("Digitro");
+    await expect(supero).toContainText("Three enterprise projects");
     await expect(supero.getByText("Engie", { exact: true })).toHaveCount(2);
     const superoText = (await supero.innerText()).replace(/\s+/g, " ");
     expect(superoText).toMatch(/90% less rework/);
@@ -224,7 +231,8 @@ test.describe("experience", () => {
     await page.goto("/pt");
     const s = section(page, "experience");
     const text = (await s.innerText()).replace(/\s+/g, " ");
-    expect(text).toContain("Jul 2023 - Atual");
+    expect(text).toContain("Jan 2026 - Atual");
+    expect(text).toContain("Jul 2023 - Jan 2026");
     expect(text).toContain("Out 2021 - Jul 2023");
     expect(text).toContain("Set 2020 - Out 2021");
     expect(text).toMatch(/35% (mais rápid|de ganho)/i);
@@ -274,4 +282,26 @@ test.describe("skills, education and contact", () => {
 test("the footer says 2026 and keeps its own border", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("footer")).toContainText("© 2026 Rafael Mesquita");
+});
+
+test("wrapped highlights keep a hanging indent", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.goto("/");
+  const lines = await page
+    .getByRole("listitem")
+    .filter({ hasText: "Built critical user flows" })
+    .last()
+    .evaluate((li) => {
+      const walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = walker.nextNode())) {
+        if (!node.textContent?.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return Array.from(range.getClientRects(), (r) => r.left);
+      }
+      return [];
+    });
+  expect(lines.length).toBeGreaterThan(1);
+  for (const left of lines) expect(Math.abs(left - lines[0])).toBeLessThanOrEqual(1);
 });

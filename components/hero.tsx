@@ -1,10 +1,10 @@
 import { links } from "@/content/data";
-import type { Content } from "@/content/types";
+import type { Content, Locale } from "@/content/types";
 import { Board } from "./board";
 import { DownloadIcon } from "./icons";
 import { buttonPrimary, buttonSecondary } from "./ui";
 
-export function Hero({ content }: { content: Content }) {
+export function Hero({ content, locale }: { content: Content; locale: Locale }) {
   const { hero } = content;
   return (
     <section id="home" aria-labelledby="home-title" className="scroll-mt-4 pb-(--space-section) pt-10 md:pt-16">
@@ -18,7 +18,7 @@ export function Hero({ content }: { content: Content }) {
             <a href="#easyboardgame" className={buttonPrimary}>
               {hero.projectsCta}
             </a>
-            <a href={links.resume} download="CV_Rafael_Mesquita.pdf" className={buttonSecondary}>
+            <a href={links.resume[locale]} download={links.resume[locale].slice(1)} className={buttonSecondary}>
               <DownloadIcon className="size-5" />
               {hero.resumeCta}
             </a>
