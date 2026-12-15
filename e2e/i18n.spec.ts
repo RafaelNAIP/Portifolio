@@ -6,7 +6,9 @@ const meta = (page: import("@playwright/test").Page, attr: string, name: string)
 test("English is the default on /", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 2, name: "About Me", exact: true })).toHaveCount(1);
+  expect(await page.locator("main h2").allTextContents()).toEqual([
+    "EasyBoardGame", "Other projects", "Experience", "Skills", "Education", "Contact",
+  ]);
   await expect(page).toHaveTitle("Rafael Mesquita | Software Engineer");
 });
 
@@ -18,9 +20,9 @@ test("/en redirects to /", async ({ page }) => {
 test("Portuguese lives on /pt with lang, title and description", async ({ page }) => {
   await page.goto("/pt");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-  for (const h of ["Sobre mim", "Experiência", "Projetos"]) {
-    await expect(page.getByRole("heading", { level: 2, name: h, exact: true })).toHaveCount(1);
-  }
+  expect(await page.locator("main h2").allTextContents()).toEqual([
+    "EasyBoardGame", "Outros projetos", "Experiência", "Habilidades", "Formação", "Contato",
+  ]);
   const title = await page.title();
   expect(title).toContain("Rafael Mesquita");
   expect(title).not.toBe("Rafael Mesquita | Software Engineer");
@@ -38,7 +40,7 @@ test("/pt keeps facts: dates, links and photo", async ({ page }) => {
   expect(text).toContain("Jul 2023 - Atual");
   expect(text).toContain("Out 2021 - Jul 2023");
   expect(text).toContain("Set 2020 - Out 2021");
-  await expect(page.getByRole("link", { name: /^github$/i })).toHaveAttribute("href", "https://github.com/RafaelNAIP");
+  await expect(page.locator("header").getByRole("link", { name: /^github$/i })).toHaveAttribute("href", "https://github.com/RafaelNAIP");
   await expect(page.getByRole("link", { name: "EasyBoardGame: ao vivo" })).toHaveAttribute(
     "href",
     "https://easyboardgamevercelapp.vercel.app/en",

@@ -2,11 +2,12 @@
 
 /*
   Design tokens. Source of truth: PLANO.md, section 4.
-  Each color is light-dark(Dia, Noite) and follows the system theme.
+  Each color is light-dark(Dia, Noite). The site always opens in Noite; Dia is only the saved
+  choice of the theme button (data-theme="light"), whatever the system says.
   tests/unit/contrast.test.ts reads these lines and checks WCAG contrast.
 */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
   --bg: light-dark(#F6F3FF, #1D1440);
   --surface: light-dark(#FFFFFF, #2A1F5C);
@@ -16,6 +17,9 @@
   --on-action: light-dark(#FFFFFF, #1D1440);
   --mark: light-dark(#B8225A, #FF6B9A);
   --border-control: light-dark(#8474BD, #8474BD);
+  /* The pawn is yellow in both themes; in Dia it gets a dark outline (yellow on light is 1.40). */
+  --pawn: #FFC93C;
+  --pawn-edge: light-dark(#1D1440, transparent);
 
   /* Spacing */
   --space-gutter: clamp(1rem, 4vw, 2.5rem);
@@ -23,9 +27,8 @@
   --space-section: clamp(4rem, 8vw, 7rem);
 }
 
-/* Manual override for a future theme button. */
+/* Set by the theme button (and by the inline script in the layout before paint). */
 :root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -36,6 +39,8 @@
   --color-on-action: var(--on-action);
   --color-mark: var(--mark);
   --color-line: var(--border-control);
+  --color-pawn: var(--pawn);
+  --color-pawn-edge: var(--pawn-edge);
 
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
@@ -74,8 +79,21 @@
     font-family: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
     font-weight: 600;
   }
-  a:focus-visible {
+  a:focus-visible,
+  button:focus-visible {
     outline: 3px solid var(--action);
     outline-offset: 2px;
   }
 }
+
+html {
+  scroll-padding-top: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Theme button: show the moon in Noite and the sun in Dia, without waiting for JavaScript. */
+.theme-sun { display: none; }
+:root[data-theme="light"] .theme-moon { display: none; }
+:root[data-theme="light"] .theme-sun { display: block; }

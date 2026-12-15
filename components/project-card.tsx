@@ -1,53 +1,57 @@
-import Image from "next/image";
 import type { Content, ProjectData } from "@/content/types";
-import { ExternalLinkIcon, GitHubIcon } from "./icons";
+import { ProjectLinks } from "./project-links";
+import { ProjectMedia } from "./project-media";
+import { tag } from "./ui";
 
-const hover =
-  "transition-transform duration-300 hover:-translate-y-1 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:transform-none";
-
-export function ProjectCard({ project, content }: { project: ProjectData; content: Content }) {
-  const { title, logo, tags, live, code, id } = project;
-  const { description } = content.projects.items[id];
-  const { liveLabel, codeLabel } = content.projects;
+/**
+ * A card only when there is something to click. Yourview has no link yet, so it is an
+ * outlined box with the "in construction" seal. The wide variant puts the image beside the
+ * text on a desktop, filling the card height; the buttons always sit under the tags.
+ */
+export function ProjectCard({ project, content, wide = false }: { project: ProjectData; content: Content; wide?: boolean }) {
+  const { description } = content.projects.items[project.id];
+  const clickable = Boolean(project.live || project.code);
+  const titleId = `project-${project.id}`;
 
   return (
-    <div className="h-fit w-full rounded-xl border border-line bg-surface lg:w-[90%] lg:pb-3 2xl:w-[70%] 2xl:pb-0">
-      <div className="relative mt-4 h-36 w-full overflow-hidden lg:mt-6 lg:h-48">
-        <Image src={logo} alt={title} fill />
+    <article
+      aria-labelledby={titleId}
+      className={`flex flex-col overflow-hidden rounded-xl border border-line ${clickable ? "bg-surface" : "border-dashed"} ${
+        wide ? "lg:grid lg:grid-cols-[3fr_2fr]" : ""
+      }`}
+    >
+      <div className={wide ? "lg:self-stretch" : ""}>
+        <ProjectMedia
+          project={project}
+          stretch={wide}
+          sizes={wide ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"}
+        />
       </div>
-      <div className="relative mt-4 w-full px-4 pb-5 lg:mt-6 lg:px-7 lg:pb-6 2xl:min-h-70">
-        <p className="text-xl text-ink font-display font-semibold lg:mb-8 xl:mb-1 2xl:mb-4">{title}</p>
-        <p className="text-base text-muted">{description}</p>
-        <div className="flex flex-wrap gap-2 xl:mt-1 lg:mt-7 2xl:mt-4">
-          {tags.map((tagName) => (
-            <div key={tagName} className="flex items-center justify-center rounded-md border border-line bg-bg p-1">
-              <p className="text-sm font-semibold text-muted">{tagName}</p>
-            </div>
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h3 id={titleId} className="text-xl text-ink">
+            {project.title}
+          </h3>
+          {project.status === "building" && (
+            <span className="rounded-md border border-dashed border-line px-2 py-0.5 text-sm font-semibold text-ink">
+              {content.projects.buildingLabel}
+            </span>
+          )}
+        </div>
+        <p className="mt-3 max-w-[65ch] text-base text-muted">{description}</p>
+        <ul aria-label={content.projects.techLabel} className="mt-4 flex flex-wrap gap-2">
+          {project.tags.map((t) => (
+            <li key={t} className={tag}>
+              {t}
+            </li>
           ))}
-        </div>
-        <div className="flex gap-2">
-          <a
-            href={live}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${title}: ${liveLabel.toLowerCase()}`}
-            className={`mt-4 flex min-h-11 items-center gap-2 rounded-md bg-action px-3 text-sm font-semibold text-on-action lg:mt-5 ${hover}`}
-          >
-            <ExternalLinkIcon className="size-5" />
-            {liveLabel}
-          </a>
-          <a
-            href={code}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${title}: ${codeLabel.toLowerCase()}`}
-            className={`mt-4 flex min-h-11 items-center gap-2 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-ink lg:mt-5 ${hover}`}
-          >
-            <GitHubIcon className="size-5" />
-            {codeLabel}
-          </a>
-        </div>
+        </ul>
+        {clickable && (
+          <div className="mt-auto pt-6">
+            <ProjectLinks project={project} content={content} className="" />
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 }

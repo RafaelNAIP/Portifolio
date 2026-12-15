@@ -22,6 +22,10 @@ const figtree = Figtree({
   display: "swap",
 });
 
+/** Applies the saved theme before the first paint (no flash). Without a choice the site is Noite. */
+const themeScript =
+  '(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()';
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
@@ -56,7 +60,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={localeInfo[locale as Locale].htmlLang}>
+    <html lang={localeInfo[locale as Locale].htmlLang} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`${chakraPetch.variable} ${figtree.variable} antialiased`}>{children}</body>
     </html>
   );

@@ -5,9 +5,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("header links are real anchors with names", async ({ page }) => {
-  const linkedin = page.getByRole("link", { name: /linkedin/i });
+  const linkedin = page.locator("header").getByRole("link", { name: /linkedin/i });
   await expect(linkedin).toHaveAttribute("href", "https://www.linkedin.com/in/rafael-mesquita-9b8798193/");
-  const github = page.getByRole("link", { name: /^github$/i });
+  const github = page.locator("header").getByRole("link", { name: /^github$/i });
   await expect(github).toHaveAttribute("href", "https://github.com/RafaelNAIP");
   const resume = page.getByRole("link", { name: /resume/i });
   await expect(resume).toHaveAttribute("href", "/CV_Rafael_Mesquita.pdf");
@@ -50,7 +50,7 @@ for (const p of PROJECTS) {
 
 test("header external links open safely", async ({ page }) => {
   for (const re of [/linkedin/i, /^github$/i]) {
-    const l = page.getByRole("link", { name: re });
+    const l = page.locator("header").getByRole("link", { name: re });
     await expect(l).toHaveAttribute("target", "_blank");
     await expect(l).toHaveAttribute("rel", /noopener/);
     await expect(l).toHaveAttribute("rel", /noreferrer/);
