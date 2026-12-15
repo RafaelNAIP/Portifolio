@@ -65,6 +65,10 @@ export function Trail({ label, sections }: { label: string; sections: { id: stri
       if (!(e.target as Element).closest?.("a")) release();
     };
 
+    // A link or the address bar can change the section without a click in the page.
+    const onHash = () => hold(decodeURIComponent(location.hash.slice(1)));
+
+    addEventListener("hashchange", onHash);
     document.addEventListener("click", onClick);
     document.addEventListener("pointerdown", onPointerDown);
     const passive = { passive: true };
@@ -73,10 +77,11 @@ export function Trail({ label, sections }: { label: string; sections: { id: stri
     const sizes = new ResizeObserver(schedule); // images and fonts move the sections
     sizes.observe(document.body);
 
-    if (location.hash) hold(decodeURIComponent(location.hash.slice(1)));
+    if (location.hash) onHash();
     else schedule();
 
     return () => {
+      removeEventListener("hashchange", onHash);
       document.removeEventListener("click", onClick);
       document.removeEventListener("pointerdown", onPointerDown);
       removeEventListener("scroll", schedule);
