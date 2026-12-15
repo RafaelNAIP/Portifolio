@@ -122,3 +122,27 @@ describe.each(locales)("resume PDF (%s)", (locale) => {
     expect([...new Set(pdf.links)].sort()).toEqual([...new Set(htmlLinks(html).map(href))].sort());
   });
 });
+
+describe.each([
+  { locale: "en", ai: /more than 50%/i, team: /whole team/i, completed: "Completed" },
+  { locale: "pt", ai: /mais de 50%/i, team: /time inteiro/i, completed: "Concluído" },
+] as const)("facts added by Rafael ($locale)", ({ locale, ai, team, completed }) => {
+  const c = getContent(locale);
+  const text = squash(readPdf(file(locale)).text);
+  const has = (s: string) => expect(text).toContain(squash(s));
+
+  it("says how much faster the work got with AI at Ilia", () => {
+    expect(c.experience.highlights["ilia-ai"]).toMatch(ai);
+    has(c.experience.highlights["ilia-ai"]);
+  });
+
+  it("says the Webpack fix unblocked the team", () => {
+    expect(c.experience.engagements["engie-pv"]).toMatch(/Webpack/);
+    expect(c.experience.engagements["engie-pv"]).toMatch(team);
+    has(c.experience.engagements["engie-pv"]);
+  });
+
+  it("says the degree was completed", () => {
+    has(`${completed} · ${education.start} – ${education.end}`);
+  });
+});

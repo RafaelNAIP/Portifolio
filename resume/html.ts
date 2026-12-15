@@ -34,8 +34,8 @@ ${fontFace("Chakra Petch", 600, "chakra-petch-latin-600.woff2")}
 body { background: #fff; color: #1D1440; font: 400 9.5pt/1.28 "Figtree", sans-serif; font-variant-ligatures: none; }
 h1, h2, h3 { font-family: "Chakra Petch", sans-serif; font-weight: 600; line-height: 1.2; }
 h1 { font-size: 21pt; }
-h1::after { content: ""; display: block; width: 28pt; height: 3pt; margin: 2pt 0 4pt; background: #FFC93C; }
-h2 { font-size: 11.5pt; color: #5B34C9; border-bottom: 0.75pt solid #CFC7EA; padding-bottom: 1.5pt; margin: 7pt 0 3.5pt; break-after: avoid; }
+h1::after { content: ""; display: block; width: 28pt; height: 3pt; margin: 1pt 0 2.5pt; background: #FFC93C; }
+h2 { font-size: 11.5pt; color: #5B34C9; border-bottom: 0.75pt solid #CFC7EA; padding-bottom: 1.5pt; margin: 6pt 0 3pt; break-after: avoid; }
 h3 { font-size: 10.4pt; }
 strong { font-weight: 600; }
 a { color: #5B34C9; text-decoration: none; }
@@ -107,7 +107,7 @@ ${section(
 )}
 ${section(
   c.education.heading,
-  `<article class="row"><p><strong>${escape(c.education.degree)}</strong> · ${escape(education.school)} · ${escape(c.education.location)}</p><p class="muted">${education.start} – ${education.end}</p></article>`,
+  `<article class="row"><p><strong>${escape(c.education.degree)}</strong> · ${escape(education.school)} · ${escape(c.education.location)}</p><p class="muted">${escape(c.education.completed)} · ${education.start} – ${education.end}</p></article>`,
 )}
 </body>
 </html>`;

@@ -305,3 +305,10 @@ test("wrapped highlights keep a hanging indent", async ({ page }) => {
   expect(lines.length).toBeGreaterThan(1);
   for (const left of lines) expect(Math.abs(left - lines[0])).toBeLessThanOrEqual(1);
 });
+
+test("education says the degree was completed", async ({ page }) => {
+  for (const [path, completed] of [["/", "Completed"], ["/pt", "Concluído"]]) {
+    await page.goto(path);
+    await expect(page.locator("#education")).toContainText(completed);
+  }
+});

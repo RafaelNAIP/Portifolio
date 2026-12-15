@@ -112,7 +112,7 @@ export interface Content {
     usedIn: string;
     groups: Record<SkillGroupId, string>;
   };
-  education: { heading: string; degree: string; location: string };
+  education: { heading: string; degree: string; location: string; completed: string };
   contact: { heading: string; intro: string; emailLabel: string; photoAlt: string };
   footer: string;
   /** Only the PDF resume (`npm run resume`) uses these; it takes everything else from above. */

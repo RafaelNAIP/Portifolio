@@ -104,7 +104,7 @@ export const en: Content = {
       "ilia-flows": "Built critical user flows: secure account onboarding, data verification and profile management.",
       "ilia-bff": "Connected micro-frontends to a backend-for-frontend (BFF) with Nx and Module Federation.",
       "ilia-ai":
-        "Used Claude and GitHub Copilot for prototyping, troubleshooting and Jest tests, and mocked the BFF contracts to unblock frontend work.",
+        "Sped up development by more than 50% using Claude and GitHub Copilot for prototyping, troubleshooting and Jest tests, and mocked the BFF contracts to unblock frontend work.",
       "qat-redux": "faster app after a large refactor that removed redundant Redux logic and simplified the state.",
       "qat-bugs": "critical production bugs fixed in 2 days, working alone, to restore essential client operations.",
       "qat-review": "Code review of teammates' work, to keep it consistent with the architecture.",
@@ -113,7 +113,7 @@ export const en: Content = {
     },
     engagements: {
       "engie-transmission": "Power transmission. The first automated tests the project ever had, with TDD and BDD.",
-      "engie-pv": "PV. A tested MVP delivered ahead of schedule, in a micro-frontend architecture.",
+      "engie-pv": "PV. Right after joining, fixed the Webpack setup that was blocking the whole team from testing and delivering. Then delivered a tested MVP ahead of schedule, in a micro-frontend architecture.",
       nestle: "less rework in the React Native app I led from scratch, offline-first so no data is lost.",
     },
   },
@@ -133,6 +133,7 @@ export const en: Content = {
     heading: "Education",
     degree: "Bachelor of Information Systems",
     location: "Recife, PE, Brazil",
+    completed: "Completed",
   },
   contact: {
     heading: "Contact",
