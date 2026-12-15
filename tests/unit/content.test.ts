@@ -74,7 +74,7 @@ describe("facts kept as they are on the live site", () => {
     });
   });
   it("English text of the live site is unchanged", () => {
-    expect(en.hero.support).toContain("Six years");
+    expect(en.hero.support).toContain("Over six years");
     expect(en.meta.title).toBe("Rafael Mesquita | Software Engineer");
     expect(en.projects.items["tower-defense"].description).toBe(
       "A tower defense game built with React and TypeScript, with keyboard controls and reduced motion support",

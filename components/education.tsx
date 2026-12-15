@@ -11,7 +11,7 @@ export function Education({ content }: { content: Content }) {
         {education.school} · {ed.location}
       </p>
       <p className="mt-1 text-base text-muted">
-        {education.start} - {education.end}
+        {education.start} - {education.end} · {ed.completed}
       </p>
     </Section>
   );

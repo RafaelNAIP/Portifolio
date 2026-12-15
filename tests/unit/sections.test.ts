@@ -19,10 +19,10 @@ describe("hero (PLANO.md, section 2)", () => {
   it("uses the positioning from the plan", () => {
     expect(E.hero.title).toBe("Fullstack engineer building AI products people can check");
     expect(E.hero.support).toBe(
-      "Six years shipping React and React Native to production. Now building with the Claude API, RAG, Next.js and NestJS, with tests first and evals before opinions.",
+      "Over six years shipping React and React Native to production. Now building with the Claude API, RAG, Next.js and NestJS, with tests first and evals before opinions.",
     );
     expect(P.hero.title).toBe("Engenheiro fullstack. Faço produtos com IA que mostram a fonte");
-    expect(P.hero.support).toMatch(/seis anos/i);
+    expect(P.hero.support).toMatch(/mais de seis anos/i);
   });
   it("does not call Rafael senior", () => {
     expect(E.hero.title).toBeTruthy();

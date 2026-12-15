@@ -37,7 +37,7 @@ for (const lang of ["en", "pt"] as const) {
         ? "Fullstack engineer building AI products people can check"
         : "Engenheiro fullstack. Faço produtos com IA que mostram a fonte";
       await expect(home.getByRole("heading", { level: 1 })).toHaveText(title);
-      await expect(home).toContainText(lang === "en" ? "Six years shipping React and React Native to production" : "Seis anos");
+      await expect(home).toContainText(lang === "en" ? "Over six years shipping React and React Native to production" : "Mais de seis anos");
       const cta = home.getByRole("link", { name: lang === "en" ? "See the projects" : "Ver os projetos" });
       await expect(cta).toHaveAttribute("href", "#easyboardgame");
       const resume = home.getByRole("link", { name: lang === "en" ? "Download resume" : "Baixar currículo" });
@@ -304,4 +304,11 @@ test("wrapped highlights keep a hanging indent", async ({ page }) => {
     });
   expect(lines.length).toBeGreaterThan(1);
   for (const left of lines) expect(Math.abs(left - lines[0])).toBeLessThanOrEqual(1);
+});
+
+test("education says the degree was completed", async ({ page }) => {
+  for (const [path, completed] of [["/", "Completed"], ["/pt", "Concluído"]]) {
+    await page.goto(path);
+    await expect(page.locator("#education")).toContainText(completed);
+  }
 });
