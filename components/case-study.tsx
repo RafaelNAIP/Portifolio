@@ -1,6 +1,7 @@
 import { caseStudy, projects } from "@/content/data";
 import { formatThousands, formatUsd } from "@/content";
 import type { Content, Locale } from "@/content/types";
+import { ChatReply } from "./chat-reply";
 import { ProjectLinks } from "./project-links";
 import { ProjectMedia } from "./project-media";
 import { Section } from "./section";
@@ -17,15 +18,7 @@ function ExampleChat({ content }: { content: Content }) {
         <span className="font-semibold text-ink">{chat.caption}</span> · {chat.game}
       </figcaption>
       <p className="max-w-[85%] self-end rounded-xl bg-surface px-4 py-3 text-base text-ink">{chat.question}</p>
-      <div className="max-w-[95%] self-start rounded-xl border border-line px-4 py-3">
-        <p className="text-base text-ink">{chat.answer}</p>
-        <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
-          {chat.sourceLabel}
-          <span data-source className="rounded-md border border-line bg-bg px-2 py-0.5 font-semibold text-ink">
-            §{caseStudy.chat.section} · p. {caseStudy.chat.page}
-          </span>
-        </p>
-      </div>
+      <ChatReply answer={chat.answer} sourceLabel={chat.sourceLabel} source={`§${caseStudy.chat.section} · p. ${caseStudy.chat.page}`} />
       <p className="text-sm text-muted">{chat.note}</p>
     </figure>
   );
