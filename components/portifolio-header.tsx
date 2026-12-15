@@ -28,7 +28,7 @@ export function PortifolioHeader({ locale, content }: { locale: Locale; content:
             href={localeInfo[other].path}
             hrefLang={localeInfo[other].htmlLang}
             lang={localeInfo[other].htmlLang}
-            aria-label={header.otherLanguageName}
+            aria-label={`${header.otherLanguageShort}, ${header.otherLanguageName}`}
             className="grid min-h-11 min-w-11 place-items-center rounded-md px-2 text-sm font-semibold text-ink underline decoration-2 underline-offset-4"
           >
             {header.otherLanguageShort}

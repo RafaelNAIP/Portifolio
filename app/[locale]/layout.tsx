@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { getContent, localeInfo, locales } from "@/content";
+import { links } from "@/content/data";
 import type { Locale } from "@/content/types";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -39,11 +40,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!hasLocale(routing.locales, locale)) return {};
   const { meta } = getContent(locale);
   return {
+    // Canonical, language alternates and share images must be absolute URLs of the public site.
+    metadataBase: new URL(links.site),
     title: meta.title,
     description: meta.description,
     alternates: {
       canonical: localeInfo[locale].path,
-      languages: { en: localeInfo.en.path, "pt-BR": localeInfo.pt.path },
+      languages: { en: localeInfo.en.path, "pt-BR": localeInfo.pt.path, "x-default": localeInfo.en.path },
     },
     openGraph: {
       title: meta.title,
