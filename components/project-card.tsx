@@ -1,4 +1,5 @@
 'use client'
+
 import Image from "next/image";
 
 import GitHubIcon from "@mui/icons-material/GitHub";
@@ -7,14 +8,6 @@ import { ProjectCardType } from "@/types/project.types";
 
 export function ProjectCard({ cardProject }: { cardProject: ProjectCardType }) {
   const { title, description, logo, tags, projectLink, githubLink } = cardProject;
-
-  const redirectToProject = () => {
-    if (projectLink) window.location.href = projectLink;
-  }
-
-  const redirectToGithub = () => {
-    if (githubLink) window.location.href = githubLink;
-  }
 
   return (
     <div className="h-fit bg-white dark:bg-gray-800 w-full 2xl:w-[70%] 2xl:pb-0 lg:w-[90%] lg:pb-3 border border-gray-300 dark:border-gray-600 rounded-xl">
@@ -34,14 +27,14 @@ export function ProjectCard({ cardProject }: { cardProject: ProjectCardType }) {
           })}
         </div>
         <div className="flex gap-2 lg:gap-0">
-          <button onClick={redirectToProject} className="bg-[#008a91] p-2 rounded-md text-white text-xs lg:text-sm flex items-center gap-1 lg:gap-2 px-2 lg:px-3 mt-4 lg:mt-5 cursor-pointer transition-transform duration-300 hover:-translate-y-1 hover:scale-105">
+          <a href={projectLink} target="_blank" rel="noopener noreferrer" aria-label={`${title}: live`} className="bg-[#008a91] p-2 rounded-md text-white text-xs lg:text-sm flex items-center gap-1 lg:gap-2 px-2 lg:px-3 mt-4 lg:mt-5 cursor-pointer transition-transform duration-300 hover:-translate-y-1 hover:scale-105">
             <IosShareIcon htmlColor="#FFFFFF" fontSize="small" />
             Live
-          </button>
-          <button onClick={redirectToGithub} className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md flex items-center gap-1 lg:gap-2 mt-4 lg:mt-5 px-2 lg:px-2 lg:ml-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 hover:scale-105">
+          </a>
+          <a href={githubLink} target="_blank" rel="noopener noreferrer" aria-label={`${title}: code`} className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md flex items-center gap-1 lg:gap-2 mt-4 lg:mt-5 px-2 lg:px-2 lg:ml-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 hover:scale-105">
             <GitHubIcon fontSize="small" />
             Code
-          </button>
+          </a>
         </div>
       </div>
     </div>
