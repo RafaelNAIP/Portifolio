@@ -1,65 +1,81 @@
 @import "tailwindcss";
 
+/*
+  Design tokens. Source of truth: PLANO.md, section 4.
+  Each color is light-dark(Dia, Noite) and follows the system theme.
+  tests/unit/contrast.test.ts reads these lines and checks WCAG contrast.
+*/
 :root {
- /* Updated color palette for developer portfolio with cyan primary and orange accent */
-  --background: oklch(0.99 0.005 106.423); /* Light gray background */
-  --foreground: oklch(0.35 0.015 106.423); /* Dark gray text */
-  --card: oklch(1 0 0); /* White cards */
-  --card-foreground: oklch(0.35 0.015 106.423); /* Dark gray card text */
-  --popover: oklch(1 0 0); /* White popover */
-  --popover-foreground: oklch(0.35 0.015 106.423); /* Dark gray popover text */
-  --primary: oklch(0.55 0.15 198.38); /* Cyan primary */
-  --primary-foreground: oklch(1 0 0); /* White text on primary */
-  --secondary: oklch(0.65 0.18 38.18); /* Orange secondary */
-  --secondary-foreground: oklch(1 0 0); /* White text on secondary */
-  --muted: oklch(0.97 0.005 106.423); /* Light gray muted */
-  --muted-foreground: oklch(0.35 0.015 106.423); /* Dark gray muted text */
-  --accent: oklch(0.65 0.18 38.18); /* Orange accent */
-  --accent-foreground: oklch(1 0 0); /* White text on accent */
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.92 0.005 106.423); /* Light gray border */
-  --input: oklch(1 0 0); /* White input */
-  --ring: oklch(0.55 0.15 198.38 / 0.5); /* Cyan ring */
-  --chart-1: oklch(0.55 0.15 198.38);
-  --chart-2: oklch(0.65 0.18 38.18);
-  --chart-3: oklch(0.35 0.015 106.423);
-  --chart-4: oklch(0.6 0.2 45);
-  --chart-5: oklch(0.7 0.2 25);
-  --radius: 0.5rem;
-  --sidebar: oklch(1 0 0); /* White sidebar */
-  --sidebar-foreground: oklch(0.35 0.015 106.423); /* Dark gray sidebar text */
-  --sidebar-primary: oklch(0.55 0.15 198.38); /* Cyan sidebar primary */
-  --sidebar-primary-foreground: oklch(1 0 0); /* White sidebar primary text */
-  --sidebar-accent: oklch(0.65 0.18 38.18); /* Orange sidebar accent */
-  --sidebar-accent-foreground: oklch(1 0 0); /* White sidebar accent text */
-  --sidebar-border: oklch(0.92 0.005 106.423); /* Light gray sidebar border */
-  --sidebar-ring: oklch(0.55 0.15 198.38 / 0.5); /* Cyan sidebar ring */
+  color-scheme: light dark;
+
+  --bg: light-dark(#F6F3FF, #1D1440);
+  --surface: light-dark(#FFFFFF, #2A1F5C);
+  --text: light-dark(#1D1440, #F1ECFF);
+  --text-muted: light-dark(#5A4D86, #B5A9DC);
+  --action: light-dark(#5B34C9, #FFC93C);
+  --on-action: light-dark(#FFFFFF, #1D1440);
+  --mark: light-dark(#B8225A, #FF6B9A);
+  --border-control: light-dark(#8474BD, #8474BD);
+
+  /* Spacing */
+  --space-gutter: clamp(1rem, 4vw, 2.5rem);
+  --space-block: clamp(1.5rem, 3vw, 2.5rem);
+  --space-section: clamp(4rem, 8vw, 7rem);
 }
+
+/* Manual override for a future theme button. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-mark: var(--mark);
+  --color-line: var(--border-control);
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1f2937;
-    --foreground: #f3f4f6;
-  }
+/* Type scale: 14, 17, 22, 30, 44, 64 px (40 px for the largest on phones). */
+@theme {
+  --text-*: initial;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.6;
+  --text-base: 17px;
+  --text-base--line-height: 1.6;
+  --text-xl: 22px;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 30px;
+  --text-2xl--line-height: 1.25;
+  --text-4xl: 44px;
+  --text-4xl--line-height: 1.15;
+  --text-6xl: 64px;
+  --text-6xl--line-height: 1.1;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+@media (max-width: 767px) {
+  :root { --text-6xl: 40px; }
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   body {
-    background: #080c0f;
-    color: #f3f4f6;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+  }
+  a:focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: 2px;
   }
 }

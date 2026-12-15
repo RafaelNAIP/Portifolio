@@ -15,14 +15,14 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "0 96px",
-          background: "#080c0f",
-          color: "#ffffff",
+          background: "#1D1440",
+          color: "#F1ECFF",
         }}
       >
-        <div style={{ width: 96, height: 8, background: "#008a91", marginBottom: 48, display: "flex" }} />
+        <div style={{ width: 96, height: 8, background: "#FFC93C", marginBottom: 48, display: "flex" }} />
         <div style={{ fontSize: 96, fontWeight: 700, display: "flex" }}>Rafael Mesquita</div>
-        <div style={{ fontSize: 48, marginTop: 16, color: "#008a91", display: "flex" }}>Software Engineer</div>
-        <div style={{ fontSize: 32, marginTop: 40, color: "#c7d0d6", display: "flex" }}>
+        <div style={{ fontSize: 48, marginTop: 16, color: "#FFC93C", display: "flex" }}>Software Engineer</div>
+        <div style={{ fontSize: 32, marginTop: 40, color: "#B5A9DC", display: "flex" }}>
           React, React Native, Next.js and AI products
         </div>
       </div>
