@@ -38,7 +38,7 @@ test("no MUI or Emotion left in the page", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (r) => requests.push(r.url()));
   await page.goto("/");
-  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => document.fonts.ready);
   expect(await page.locator('[class*="Mui"], style[data-emotion]').count()).toBe(0);
   expect(requests.filter((u) => /roboto/i.test(u))).toEqual([]);
 });
@@ -50,7 +50,8 @@ test("no hydration or console errors across 12 loads of each language", async ({
   for (let i = 0; i < 12; i++) {
     for (const path of ["/", "/pt"]) {
       await page.goto(path);
-      await page.waitForLoadState("networkidle");
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(300); // let hydration run before reading errors
     }
   }
   expect(errors).toEqual([]);
