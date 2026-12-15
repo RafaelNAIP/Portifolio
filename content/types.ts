@@ -1,9 +1,9 @@
 export type Locale = "en" | "pt";
 
-export type ExperienceId = "qat" | "supero" | "elev";
+export type ExperienceId = "ilia" | "qat" | "supero" | "elev";
 export type ProjectId = "easyboardgame" | "monorepo" | "yourview" | "android" | "tower-defense";
-export type HighlightId = "qat-redux" | "qat-bugs" | "qat-review" | "elev-playstore" | "elev-mentoring";
-export type EngagementId = "engie-transmission" | "engie-pv" | "digitro" | "nestle";
+export type HighlightId = "ilia-flows" | "ilia-bff" | "ilia-ai" | "qat-redux" | "qat-bugs" | "qat-review" | "elev-playstore" | "elev-mentoring";
+export type EngagementId = "engie-transmission" | "engie-pv" | "nestle";
 export type SkillGroupId = "frontend" | "mobile" | "backend" | "ai" | "quality";
 
 /** Everything in here is language-neutral: names, links, tags, dates, numbers. */

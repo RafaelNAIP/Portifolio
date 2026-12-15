@@ -35,7 +35,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Trail label={content.trail.label} sections={sections} />
 
       <main id="content" tabIndex={-1} className="outline-none">
-        <Hero content={content} />
+        <Hero content={content} locale={locale} />
         <CaseStudy locale={locale} content={content} />
         <Projects content={content} />
         <Experience content={content} />

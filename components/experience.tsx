@@ -51,7 +51,7 @@ function Job({ item, content }: { item: ExperienceData; content: Content }) {
       {item.highlights.length > 0 && (
         <ul className="mt-4 flex max-w-[65ch] flex-col gap-3 text-base text-ink">
           {item.highlights.map((h) => (
-            <li key={h.id}>
+            <li key={h.id} className={h.metric ? undefined : "pl-6 -indent-6"}>
               <Result metric={h.metric}>{ex.highlights[h.id]}</Result>
             </li>
           ))}

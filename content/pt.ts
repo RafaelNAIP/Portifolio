@@ -85,12 +85,15 @@ export const pt: Content = {
     heading: "Experiência",
     clientsLabel: "Clientes",
     items: {
+      ilia: {
+        summary: "Frontend do MVP de uma fintech, com negociação de ações e planejamento de aposentadoria, em React, TypeScript e NestJS.",
+      },
       qat: {
         summary: "Funcionalidades mobile em React Native com Redux, Expo e Jest, alinhadas aos requisitos do negócio.",
       },
       supero: {
         summary:
-          "Quatro projetos corporativos: introduzi práticas de teste, melhorei arquiteturas de micro-frontends e construí funcionalidades em tempo real.",
+          "Três projetos corporativos: introduzi práticas de teste, melhorei arquiteturas de micro-frontends e construí funcionalidades em tempo real.",
       },
       elev: {
         summary:
@@ -98,6 +101,10 @@ export const pt: Content = {
       },
     },
     highlights: {
+      "ilia-flows": "Construí fluxos críticos: integração segura de contas, verificação de dados e gerenciamento de perfil.",
+      "ilia-bff": "Liguei micro-frontends a um backend-for-frontend (BFF) com Nx e Module Federation.",
+      "ilia-ai":
+        "Usei Claude e GitHub Copilot em protótipos, correções e testes com Jest, e simulei os contratos do BFF para destravar o frontend.",
       "qat-redux": "mais rápido no app, após uma grande refatoração do Redux que removeu lógica redundante e simplificou o estado.",
       "qat-bugs": "bugs críticos de produção resolvidos em 2 dias, trabalhando sozinho, para restabelecer as operações essenciais dos clientes.",
       "qat-review": "Revisão de código dos colegas, para manter a consistência com a arquitetura.",
@@ -107,7 +114,6 @@ export const pt: Content = {
     engagements: {
       "engie-transmission": "Transmissão de energia. Os primeiros testes automatizados que o projeto já teve, com TDD e BDD.",
       "engie-pv": "PV. MVP testado e entregue antes do prazo, em arquitetura de micro-frontends.",
-      digitro: "Dashboards de dados e funcionalidades em tempo real com WebSocket.",
       nestle: "menos retrabalho no app React Native que liderei do zero, offline-first para não perder dados.",
     },
   },
