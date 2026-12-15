@@ -9,59 +9,129 @@ export const pt: Content = {
   months: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
   present: "Atual",
   header: {
+    skipLink: "Pular para o conteúdo",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
-    resume: "Currículo",
+    themeLabel: "Tema Noite",
     otherLanguageShort: "EN",
     otherLanguageName: "English",
   },
-  about: {
-    heading: "Sobre mim",
-    role: "Desenvolvedor Frontend Sênior",
-    photoAlt: "Rafael Mesquita - Foto de perfil",
-    paragraphs: [
-      "Sou engenheiro de software com experiência em React e React Native, criando aplicações escaláveis e de alto desempenho. Nos últimos seis anos, atuei em projetos de logística, energia e saúde, sempre entregando soluções alinhadas aos objetivos do negócio. Meu foco é escrever código de fácil manutenção, adotar práticas de teste e otimizar o desempenho para garantir sistemas confiáveis. Gosto de resolver problemas complexos, de grandes refatorações a restaurar problemas críticos em produção sob prazos apertados.",
-      "Além do desenvolvimento, valorizo a colaboração e a mentoria, ajudando os times a seguir boas práticas e a melhorar a qualidade do código. Introduzi fluxos de TDD/BDD, simplifiquei pipelines de CI/CD e liderei a entrega de aplicações corporativas antes do prazo. Para mim, desenvolver software é criar sistemas resilientes e de impacto, que realmente apoiem usuários e negócios. Me dou bem em ambientes onde inovação e praticidade andam juntas.",
-    ],
+  hero: {
+    title: "Engenheiro fullstack. Faço produtos com IA que mostram a fonte",
+    support:
+      "Seis anos levando React e React Native para produção. Agora construo com a Claude API, RAG, Next.js e NestJS, com testes primeiro e evals antes de opiniões.",
+    projectsCta: "Ver os projetos",
+    resumeCta: "Baixar currículo",
   },
-  experience: {
-    heading: "Experiência",
-    items: {
-      qat: {
-        role: "Engenheiro Mobile (React Native)",
-        description:
-          "Desenvolvi e implementei funcionalidades mobile alinhadas aos requisitos do negócio, otimizando com React Native, Redux, Typescript e Expo.",
-      },
-      supero: {
-        role: "Desenvolvedor Frontend Sênior",
-        description:
-          "Contribuí em 4 projetos corporativos, nos quais introduzi práticas de teste, otimizei arquiteturas de micro-frontends e implementei funcionalidades em tempo real com React, React Native e Next, usando Javascript e Typescript",
-      },
-      elev: {
-        role: "Desenvolvedor Fullstack",
-        description:
-          "Projetei e implementei um aplicativo de saúde que entrega refeições de acordo com as preferências e alergias do usuário, usando React Native, React, Redux e Typescript",
-      },
+  caseStudy: {
+    tagline: "Um chatbot de manuais que mostra de onde vem cada resposta",
+    ragStatus:
+      "O modo RAG foi construído e avaliado, mas não está ligado no site: o site usa o manual inteiro.",
+    chat: {
+      caption: "Conversa de exemplo",
+      game: "Jogo de exemplo, manual fictício",
+      question: "Posso comprar cartas e jogar uma carta no mesmo turno?",
+      answer:
+        "Não. No seu turno você faz exatamente uma ação: comprar 2 cartas, jogar 1 carta pagando o custo em moedas ou descansar e ganhar 2 moedas. Então não dá para comprar cartas e jogar uma carta no mesmo turno.",
+      sourceLabel: "Fonte",
+      note: "Um exemplo fixo, escrito a partir de uma regra real do jogo de exemplo. Nenhum modelo é chamado nesta página.",
+    },
+    compare: {
+      heading: "Manual inteiro ou RAG?",
+      caption: "Medido em 44 perguntas sobre um manual real, com o Claude Haiku 5.5.",
+      fullManual: "Manual inteiro",
+      metric: "Medida",
+      tokens: "Tokens de entrada por pergunta",
+      correct: "Verificações aprovadas, rodada final",
+      cost: "Custo das 44 perguntas, com cache quente",
+      about: "cerca de",
+      conclusion:
+        "O RAG gastou 86% menos tokens e, mesmo assim, o manual inteiro continuou como padrão: na rodada final o RAG passou em 38 das 44 verificações e o manual inteiro em 44 de 44. O RAG só vai ao ar depois de passar em todas.",
+      failures:
+        "As 6 falhas foram de redação: a resposta falava em “os trechos que tenho”. Nenhuma inventou regra.",
     },
   },
   projects: {
-    heading: "Projetos",
+    heading: "Outros projetos",
     liveLabel: "Ao vivo",
     codeLabel: "Código",
+    buildingLabel: "Em construção",
+    techLabel: "Tecnologias",
     items: {
+      easyboardgame: {
+        description:
+          "Um chatbot open source que responde dúvidas sobre regras de jogos de tabuleiro usando apenas o manual oficial, e mostra a seção e a página para você conferir. Feito com testes primeiro em Next.js e na API do Claude, com prompt caching, modelo de chave própria (bring-your-own-key), avaliações automáticas das respostas e interface em português e inglês.",
+      },
+      monorepo: {
+        description:
+          "Uma plataforma B2B em que os dados de cada empresa ficam isolados dos das outras: painel administrativo e portal do cliente em Next.js, Prisma com MongoDB e conversas em tempo real com SSE. 598 testes, escritos antes do código.",
+      },
+      yourview: {
+        description:
+          "Um site de reviews de jogos em que a nota pesa mais quando quem avalia prova que jogou. Angular e NestJS com PostgreSQL e testes de mutação. Ainda sendo feito.",
+      },
+      android: {
+        description:
+          "O app Android nativo do EasyBoardGame: um chat por jogo, com a resposta chegando em partes e o selo da fonte. A chave da API fica cifrada no aparelho, com o Android Keystore. Ainda não há APK publicado.",
+      },
       "tower-defense": {
         description:
           "Um jogo de tower defense feito com React e TypeScript, com controles por teclado e suporte a movimento reduzido",
       },
-      monorepo: {
-        description:
-          "Uma plataforma B2B multi-tenant modular (painel administrativo, portal do cliente e um Design System compartilhado) feita com Next.js App Router, React Server Components, Server Actions seguras com validação Zod e acessibilidade WCAG 2.1 AA",
-      },
-      easyboardgame: {
-        description:
-          "Um chatbot open source que responde dúvidas sobre regras de jogos de tabuleiro usando apenas o manual oficial, citando a seção e a página. Feito com testes primeiro em Next.js e na API do Claude, com prompt caching, modelo de chave própria (bring-your-own-key), avaliações automáticas das respostas e interface em português e inglês",
-      },
     },
   },
-  footer: "© 2025 Rafael Mesquita. Feito com Next.js e Tailwind CSS.",
+  experience: {
+    heading: "Experiência",
+    clientsLabel: "Clientes",
+    items: {
+      qat: {
+        summary: "Funcionalidades mobile em React Native com Redux, Expo e Jest, alinhadas aos requisitos do negócio.",
+      },
+      supero: {
+        summary:
+          "Quatro projetos corporativos: introduzi práticas de teste, melhorei arquiteturas de micro-frontends e construí funcionalidades em tempo real.",
+      },
+      elev: {
+        summary:
+          "Um app de saúde que entrega comida conforme as preferências e as alergias de cada pessoa: React Native no app do cliente, React na plataforma do fornecedor, com Node e Postgres.",
+      },
+    },
+    highlights: {
+      "qat-redux": "mais rápido no app, após uma grande refatoração do Redux que removeu lógica redundante e simplificou o estado.",
+      "qat-bugs": "bugs críticos de produção resolvidos em 2 dias, trabalhando sozinho, para restabelecer as operações essenciais dos clientes.",
+      "qat-review": "Revisão de código dos colegas, para manter a consistência com a arquitetura.",
+      "elev-playstore": "MVP publicado e mantido na Play Store.",
+      "elev-mentoring": "Mentoria de um estagiário nos padrões do projeto e em boas práticas de código.",
+    },
+    engagements: {
+      "engie-transmission": "Transmissão de energia. Os primeiros testes automatizados que o projeto já teve, com TDD e BDD.",
+      "engie-pv": "PV. MVP testado e entregue antes do prazo, em arquitetura de micro-frontends.",
+      digitro: "Dashboards de dados e funcionalidades em tempo real com WebSocket.",
+      nestle: "menos retrabalho no app React Native que liderei do zero, offline-first para não perder dados.",
+    },
+  },
+  skills: {
+    heading: "Habilidades",
+    intro: "Agrupadas por uso. Abaixo de cada uma, onde usei.",
+    usedIn: "Usada em",
+    groups: {
+      frontend: "Frontend e web",
+      mobile: "Apps mobile",
+      backend: "Backend, dados e nuvem",
+      ai: "IA",
+      quality: "Testes e práticas",
+    },
+  },
+  education: {
+    heading: "Formação",
+    degree: "Bacharelado em Sistemas de Informação",
+    location: "Recife, PE, Brasil",
+  },
+  contact: {
+    heading: "Contato",
+    intro: "Quer conversar sobre uma vaga ou um projeto? Escreva para mim.",
+    emailLabel: "E-mail",
+    photoAlt: "Rafael Mesquita - Foto de perfil",
+  },
+  footer: "© 2026 Rafael Mesquita. Feito com Next.js e Tailwind CSS.",
 };

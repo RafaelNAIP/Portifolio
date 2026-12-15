@@ -60,9 +60,11 @@ describe("facts kept as they are on the live site", () => {
   });
   it("project links use fixed production domains", () => {
     expect(projects.map((p) => [p.title, p.live, p.code])).toEqual([
-      ["React Tower Defense Game", "https://react-tower-defense-game.vercel.app", "https://github.com/RafaelNAIP/React-Tower-Defense-Game"],
-      ["B2B Multi-Tenant Monorepo", "https://monorepo-b2-b-multi-tenant.vercel.app", "https://github.com/RafaelNAIP/Monorepo-B2B-Multi-Tenant"],
       ["EasyBoardGame", "https://easyboardgamevercelapp.vercel.app/en", "https://github.com/RafaelNAIP/EasyBoardGame"],
+      ["B2B Multi-Tenant Monorepo", "https://monorepo-b2-b-multi-tenant.vercel.app", "https://github.com/RafaelNAIP/Monorepo-B2B-Multi-Tenant"],
+      ["Yourview", undefined, undefined],
+      ["EasyBoardGame Android", undefined, "https://github.com/RafaelNAIP/EasyBoardGame-Android"],
+      ["React Tower Defense Game", "https://react-tower-defense-game.vercel.app", "https://github.com/RafaelNAIP/React-Tower-Defense-Game"],
     ]);
     expect(links).toMatchObject({
       linkedin: "https://www.linkedin.com/in/rafael-mesquita-9b8798193/",
@@ -71,7 +73,7 @@ describe("facts kept as they are on the live site", () => {
     });
   });
   it("English text of the live site is unchanged", () => {
-    expect(en.about.paragraphs[0]).toContain("Over the past six years");
+    expect(en.hero.support).toContain("Six years");
     expect(en.meta.title).toBe("Rafael Mesquita | Software Engineer");
     expect(en.projects.items["tower-defense"].description).toBe(
       "A tower defense game built with React and TypeScript, with keyboard controls and reduced motion support",

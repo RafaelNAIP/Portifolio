@@ -1,4 +1,4 @@
-import type { ExperienceData, ProjectData } from "./types";
+import type { ExperienceData, ProjectData, SkillGroup } from "./types";
 
 export const siteName = "Rafael Mesquita";
 
@@ -6,55 +6,178 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/rafael-mesquita-9b8798193/",
   github: "https://github.com/RafaelNAIP",
   resume: "/CV_Rafael_Mesquita.pdf",
+  email: "rafael.diasmm2000@gmail.com",
 } as const;
 
 export const experience: ExperienceData[] = [
   {
     id: "qat",
     company: "QAT Global",
+    role: "Mobile Developer",
     start: { year: 2023, month: 7 },
     end: null,
-    tags: ["React Native", "Typescript", "Redux", "Expo", "Jest"],
+    highlights: [
+      { id: "qat-redux", metric: "35%" },
+      { id: "qat-bugs", metric: "15+" },
+      { id: "qat-review" },
+    ],
   },
   {
     id: "supero",
     company: "Supero",
+    role: "Software Development Engineer",
     start: { year: 2021, month: 10 },
     end: { year: 2023, month: 7 },
-    tags: ["React", "NextJS", "React Native", "Jest", "Typescript", "React Testing Library", "Material UI", "WebSocket", "Micro-frontend", "AWS"],
+    highlights: [],
+    engagements: [
+      { id: "engie-transmission", client: "Engie" },
+      { id: "engie-pv", client: "Engie" },
+      { id: "digitro", client: "Digitro" },
+      { id: "nestle", client: "Nestlé", metric: "90%" },
+    ],
   },
   {
     id: "elev",
     company: "Elev",
+    role: "Software Engineer",
     start: { year: 2020, month: 9 },
     end: { year: 2021, month: 10 },
-    tags: ["React", "React Native", "Typescript", "WebSocket", "NodeJS", "Postgress", "Play Store"],
+    highlights: [{ id: "elev-playstore" }, { id: "elev-mentoring" }],
   },
 ];
 
 export const projects: ProjectData[] = [
   {
-    id: "tower-defense",
-    title: "React Tower Defense Game",
-    logo: "/tower_defense_preview.png",
-    tags: ["React", "TypeScript", "Vite", "Zustand", "Vitest", "Tailwind CSS"],
-    live: "https://react-tower-defense-game.vercel.app",
-    code: "https://github.com/RafaelNAIP/React-Tower-Defense-Game",
+    id: "easyboardgame",
+    title: "EasyBoardGame",
+    image: "/projects/easyboardgame.png",
+    tags: ["Next.js", "TypeScript", "Claude API", "AI SDK", "RAG", "pgvector", "Vitest"],
+    live: "https://easyboardgamevercelapp.vercel.app/en",
+    code: "https://github.com/RafaelNAIP/EasyBoardGame",
   },
   {
     id: "monorepo",
     title: "B2B Multi-Tenant Monorepo",
-    logo: "/monorepo_preview.png",
-    tags: ["Next.js", "RSC", "Server Actions", "Zod", "TypeScript", "Multi-tenant"],
+    image: "/projects/monorepo.png",
+    tags: ["Next.js", "Prisma", "MongoDB", "SSE", "Zod", "TypeScript", "Multi-tenant"],
     live: "https://monorepo-b2-b-multi-tenant.vercel.app",
     code: "https://github.com/RafaelNAIP/Monorepo-B2B-Multi-Tenant",
   },
   {
-    id: "easyboardgame",
-    title: "EasyBoardGame",
-    logo: "/easyboardgame_preview.png",
-    tags: ["Next.js", "TypeScript", "Claude API", "AI SDK", "Vitest", "i18n"],
-    live: "https://easyboardgamevercelapp.vercel.app/en",
-    code: "https://github.com/RafaelNAIP/EasyBoardGame",
+    id: "yourview",
+    title: "Yourview",
+    art: "YV",
+    tags: ["Angular", "NestJS", "PostgreSQL", "Nx", "Vitest", "Mutation testing"],
+    status: "building",
+  },
+  {
+    id: "android",
+    title: "EasyBoardGame Android",
+    art: "EBG",
+    tags: ["Kotlin", "Jetpack Compose", "Material 3", "Android Keystore"],
+    code: "https://github.com/RafaelNAIP/EasyBoardGame-Android",
+  },
+  {
+    id: "tower-defense",
+    title: "React Tower Defense Game",
+    image: "/projects/tower-defense.png",
+    tags: ["React", "TypeScript", "Vite", "Zustand", "Vitest", "Tailwind CSS"],
+    live: "https://react-tower-defense-game.vercel.app",
+    code: "https://github.com/RafaelNAIP/React-Tower-Defense-Game",
   },
 ];
+
+/** Short names, used where a skill says where it was used. */
+export const placeNames: Record<string, string> = {
+  qat: "QAT Global",
+  supero: "Supero",
+  elev: "Elev",
+  easyboardgame: "EasyBoardGame",
+  monorepo: "B2B Monorepo",
+  yourview: "Yourview",
+  android: "EasyBoardGame Android",
+  "tower-defense": "Tower Defense",
+};
+
+/**
+ * EasyBoardGame case study.
+ * Numbers: docs/RESULTADOS.md of the EasyBoardGame repository (Fase R, 6: Siege, 44 questions,
+ * Haiku 5.5): full manual 48.8k input tokens per question, 44/44, US$ 0.046 for the 44 questions;
+ * RAG about 7k tokens (-86%), 38/44 in the final round, US$ 0.036 with a warm cache.
+ * The chat is a real rule of the example game (manuais/exemplo/clean.md, "3. Turno", p. 3).
+ */
+export const caseStudy = {
+  chat: { section: "3", page: 3 },
+  evals: {
+    questions: 44,
+    fullContext: { tokens: 48_800, correct: 44, costUsd: 0.046 },
+    rag: { tokens: 7_000, correct: 38, costUsd: 0.036 },
+  },
+} as const;
+
+/** Each skill points to where it was used: a job or a project. */
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "frontend",
+    skills: [
+      { name: "React", usedIn: ["supero", "elev", "easyboardgame", "tower-defense"] },
+      { name: "Next.js", usedIn: ["supero", "easyboardgame", "monorepo"] },
+      { name: "TypeScript", usedIn: ["qat", "elev", "easyboardgame", "monorepo", "yourview", "tower-defense"] },
+      { name: "Angular", usedIn: ["yourview"] },
+      { name: "Redux", usedIn: ["qat", "elev"] },
+    ],
+  },
+  {
+    id: "mobile",
+    skills: [
+      { name: "React Native", usedIn: ["qat", "supero", "elev"] },
+      { name: "Expo", usedIn: ["qat"] },
+      { name: "Kotlin", usedIn: ["android"] },
+      { name: "Jetpack Compose", usedIn: ["android"] },
+    ],
+  },
+  {
+    id: "backend",
+    skills: [
+      { name: "Node.js", usedIn: ["elev", "yourview"] },
+      { name: "NestJS", usedIn: ["yourview"] },
+      { name: "PostgreSQL", usedIn: ["elev", "easyboardgame", "yourview"] },
+      { name: "Prisma", usedIn: ["monorepo"] },
+      { name: "MongoDB", usedIn: ["monorepo"] },
+      { name: "WebSocket", usedIn: ["supero", "elev"] },
+      { name: "SSE", usedIn: ["monorepo"] },
+      { name: "Python", usedIn: ["easyboardgame"] },
+      { name: "AWS", usedIn: ["supero"] },
+    ],
+  },
+  {
+    id: "ai",
+    skills: [
+      { name: "Claude API", usedIn: ["easyboardgame"] },
+      { name: "AI SDK", usedIn: ["easyboardgame"] },
+      { name: "RAG", usedIn: ["easyboardgame"] },
+      { name: "Prompt caching", usedIn: ["easyboardgame"] },
+      { name: "Evals", usedIn: ["easyboardgame"] },
+    ],
+  },
+  {
+    id: "quality",
+    skills: [
+      { name: "TDD/BDD", usedIn: ["supero", "easyboardgame", "monorepo", "yourview"] },
+      { name: "Jest", usedIn: ["qat", "supero"] },
+      { name: "Vitest", usedIn: ["easyboardgame", "monorepo", "yourview", "tower-defense"] },
+      { name: "React Testing Library", usedIn: ["supero"] },
+      { name: "Cucumber", usedIn: ["supero"] },
+      { name: "Playwright", usedIn: ["monorepo", "yourview"] },
+      { name: "Mutation testing", usedIn: ["easyboardgame", "yourview"] },
+      { name: "Micro-frontends", usedIn: ["supero"] },
+      { name: "Code review", usedIn: ["qat"] },
+    ],
+  },
+];
+
+export const education = {
+  school: "Universidade Federal de Pernambuco (UFPE)",
+  start: 2019,
+  end: 2025,
+} as const;

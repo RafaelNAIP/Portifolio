@@ -40,3 +40,20 @@ export function ExternalLinkIcon(props: IconProps) {
     />
   );
 }
+
+export function MoonIcon(props: IconProps) {
+  return <Icon d="M12.1 22a10 10 0 0 1-3.5-19.4 1 1 0 0 1 1.3 1.3A8 8 0 0 0 20 14.2a1 1 0 0 1 1.3 1.3A10 10 0 0 1 12.1 22" {...props} />;
+}
+
+export function SunIcon(props: IconProps) {
+  return (
+    <Icon
+      d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10m0-5a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1m0 17.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1M2 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1m17.5 0a1 1 0 0 1 1-1H22a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1M5.6 5.6a1 1 0 0 1 1.4 0l1 1A1 1 0 0 1 6.6 8l-1-1a1 1 0 0 1 0-1.4m10.4 10.4a1 1 0 0 1 1.4 0l1 1a1 1 0 0 1-1.4 1.4l-1-1a1 1 0 0 1 0-1.4M18.4 5.6a1 1 0 0 1 0 1.4l-1 1A1 1 0 1 1 16 6.6l1-1a1 1 0 0 1 1.4 0M8 16a1 1 0 0 1 0 1.4l-1 1a1 1 0 0 1-1.4-1.4l1-1A1 1 0 0 1 8 16"
+      {...props}
+    />
+  );
+}
+
+export function MailIcon(props: IconProps) {
+  return <Icon d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5z" {...props} />;
+}

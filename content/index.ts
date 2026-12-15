@@ -20,3 +20,17 @@ export function getContent(locale: Locale): Content {
 export function formatMonthYear(content: Content, d: { year: number; month: number } | null) {
   return d ? `${content.months[d.month - 1]} ${d.year}` : content.present;
 }
+
+const intl: Record<Locale, string> = { en: "en-US", pt: "pt-BR" };
+
+/** 48800 -> "48.8k" (en) or "48,8 mil" (pt). */
+export function formatThousands(locale: Locale, n: number) {
+  const v = (n / 1000).toLocaleString(intl[locale], { maximumFractionDigits: 1 });
+  return locale === "pt" ? `${v} mil` : `${v}k`;
+}
+
+/** 0.046 -> "$0.046" (en) or "US$ 0,046" (pt). */
+export function formatUsd(locale: Locale, n: number) {
+  const v = n.toLocaleString(intl[locale], { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  return locale === "pt" ? `US$ ${v}` : `$${v}`;
+}
