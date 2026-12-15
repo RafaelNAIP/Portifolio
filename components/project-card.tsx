@@ -16,7 +16,7 @@ export function ProjectCard({ project, content, wide = false }: { project: Proje
   return (
     <article
       aria-labelledby={titleId}
-      className={`flex flex-col overflow-hidden rounded-xl border border-line ${clickable ? "bg-surface" : "border-dashed"} ${
+      className={`flex flex-col overflow-hidden rounded-xl border border-line ${clickable ? "project-card bg-surface" : "border-dashed"} ${
         wide ? "lg:grid lg:grid-cols-[3fr_2fr]" : ""
       }`}
     >

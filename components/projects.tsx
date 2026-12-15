@@ -17,7 +17,7 @@ export function Projects({ content }: { content: Content }) {
     <Section id="projects" title={content.projects.heading}>
       <div className="grid gap-6 lg:grid-cols-6">
         {others.map((p) => (
-          <div key={p.id} className={`grid ${LAYOUT[p.id].span}`}>
+          <div key={p.id} className={`project-cell grid ${LAYOUT[p.id].span}`}>
             <ProjectCard project={p} content={content} wide={LAYOUT[p.id].wide} />
           </div>
         ))}

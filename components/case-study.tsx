@@ -4,6 +4,7 @@ import type { Content, Locale } from "@/content/types";
 import { ChatReply } from "./chat-reply";
 import { ProjectLinks } from "./project-links";
 import { ProjectMedia } from "./project-media";
+import { RevealRow } from "./reveal";
 import { Section } from "./section";
 import { tag } from "./ui";
 
@@ -54,20 +55,20 @@ function CompareTable({ locale, content }: { locale: Locale; content: Content })
           </tr>
         </thead>
         <tbody>
-          <tr className="border-b border-line">
+          <RevealRow ms={600} className="border-b border-line">
             <th scope="row" className="px-3 py-4 align-top text-base font-normal text-muted">
               {compare.tokens}
             </th>
             <td className={num}>
               {formatThousands(locale, evals.fullContext.tokens)}
-              <div aria-hidden="true" className="mt-2 w-full rounded-sm bg-line py-1" />
+              <div aria-hidden="true" data-bar className="token-bar mt-2 w-full rounded-sm bg-line py-1" />
             </td>
             <td className={num}>
               <span className="text-base text-muted">{compare.about}</span> {formatThousands(locale, evals.rag.tokens)}{" "}
               <span className="text-base">(−{cut}%)</span>
-              <div aria-hidden="true" className="mt-2 rounded-sm bg-line py-1" style={{ width: ragShare }} />
+              <div aria-hidden="true" data-bar className="token-bar mt-2 rounded-sm bg-line py-1" style={{ width: ragShare }} />
             </td>
-          </tr>
+          </RevealRow>
           <tr className="border-b border-line">
             <th scope="row" className="px-3 py-4 align-top text-base font-normal text-muted">
               {compare.correct}

@@ -234,3 +234,37 @@ html {
   40% { opacity: 1; }
   100% { opacity: 0; transform: scale(1.25); }
 }
+
+/* Token bars grow to their value (600ms, once, when the row shows up). */
+.token-bar { transform-origin: left; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"] .token-bar { transform: scaleX(0); }
+  [data-reveal="play"] .token-bar { animation: grow 600ms ease-out both; }
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+
+/* A clickable project card lifts under the mouse and with keyboard focus inside (160ms). */
+@media (prefers-reduced-motion: no-preference) {
+  .project-card { transition: transform 160ms ease; }
+  .project-card:has(:focus-visible) { transform: translateY(-4px); }
+  @media (hover: hover) {
+    /* The hover is read on the cell, which does not move, so the lift cannot flicker at the edge. */
+    .project-cell:hover > .project-card { transform: translateY(-4px); }
+  }
+
+  /* Theme button: the only animation of color, and only while it is switching (theme-toggle.tsx). */
+  :root[data-theme-switching],
+  :root[data-theme-switching] *,
+  :root[data-theme-switching] *::before,
+  :root[data-theme-switching] *::after {
+    transition:
+      color 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      fill 200ms ease,
+      stroke 200ms ease !important;
+  }
+}
