@@ -1,39 +1,50 @@
-'use client'
-
 import Image from "next/image";
+import type { Content, ProjectData } from "@/content/types";
+import { ExternalLinkIcon, GitHubIcon } from "./icons";
 
-import GitHubIcon from "@mui/icons-material/GitHub";
-import IosShareIcon from "@mui/icons-material/IosShare";
-import { ProjectCardType } from "@/types/project.types";
+const hover =
+  "transition-transform duration-300 hover:-translate-y-1 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:transform-none";
 
-export function ProjectCard({ cardProject }: { cardProject: ProjectCardType }) {
-  const { title, description, logo, tags, projectLink, githubLink } = cardProject;
+export function ProjectCard({ project, content }: { project: ProjectData; content: Content }) {
+  const { title, logo, tags, live, code, id } = project;
+  const { description } = content.projects.items[id];
+  const { liveLabel, codeLabel } = content.projects;
 
   return (
-    <div className="h-fit bg-white dark:bg-gray-800 w-full 2xl:w-[70%] 2xl:pb-0 lg:w-[90%] lg:pb-3 border border-gray-300 dark:border-gray-600 rounded-xl">
-      <div className="relative w-full h-36 lg:h-48 overflow-hidden border-primary/20 mt-4 lg:mt-6">
+    <div className="h-fit w-full rounded-xl border border-line bg-surface lg:w-[90%] lg:pb-3 2xl:w-[70%] 2xl:pb-0">
+      <div className="relative mt-4 h-36 w-full overflow-hidden lg:mt-6 lg:h-48">
         <Image src={logo} alt={title} fill />
       </div>
-      <div className="relative w-full 2xl:min-h-70 border-primary/20 mt-4 lg:mt-6 px-4 lg:px-7 pb-5 lg:pb-6">
-        <p className="text-base lg:text-lg font-semibold text-gray-900 dark:text-white 2xl:mb-4 lg:mb-8 xl:mb-1 ">{title}</p>
-        <p className="text-sm lg:text-base text-gray-700 dark:text-gray-300">{description}</p>
-        <div className="flex flex-wrap gap-2 2xl:mt-4 lg:mt-7 xl:mt-1">
-          {tags.map((tagName, index) => {
-            return (
-              <div key={index} className="border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 rounded-md flex justify-center items-center p-1">
-                <p className="text-xs font-medium text-gray-700 dark:text-gray-300">{tagName}</p>
-              </div>
-            );
-          })}
+      <div className="relative mt-4 w-full px-4 pb-5 lg:mt-6 lg:px-7 lg:pb-6 2xl:min-h-70">
+        <p className="text-xl text-ink font-display font-semibold lg:mb-8 xl:mb-1 2xl:mb-4">{title}</p>
+        <p className="text-base text-muted">{description}</p>
+        <div className="flex flex-wrap gap-2 xl:mt-1 lg:mt-7 2xl:mt-4">
+          {tags.map((tagName) => (
+            <div key={tagName} className="flex items-center justify-center rounded-md border border-line bg-bg p-1">
+              <p className="text-sm font-semibold text-muted">{tagName}</p>
+            </div>
+          ))}
         </div>
-        <div className="flex gap-2 lg:gap-0">
-          <a href={projectLink} target="_blank" rel="noopener noreferrer" aria-label={`${title}: live`} className="bg-[#008a91] p-2 rounded-md text-white text-xs lg:text-sm flex items-center gap-1 lg:gap-2 px-2 lg:px-3 mt-4 lg:mt-5 cursor-pointer transition-transform duration-300 hover:-translate-y-1 hover:scale-105">
-            <IosShareIcon htmlColor="#FFFFFF" fontSize="small" />
-            Live
+        <div className="flex gap-2">
+          <a
+            href={live}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${title}: ${liveLabel.toLowerCase()}`}
+            className={`mt-4 flex min-h-11 items-center gap-2 rounded-md bg-action px-3 text-sm font-semibold text-on-action lg:mt-5 ${hover}`}
+          >
+            <ExternalLinkIcon className="size-5" />
+            {liveLabel}
           </a>
-          <a href={githubLink} target="_blank" rel="noopener noreferrer" aria-label={`${title}: code`} className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md flex items-center gap-1 lg:gap-2 mt-4 lg:mt-5 px-2 lg:px-2 lg:ml-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 hover:scale-105">
-            <GitHubIcon fontSize="small" />
-            Code
+          <a
+            href={code}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${title}: ${codeLabel.toLowerCase()}`}
+            className={`mt-4 flex min-h-11 items-center gap-2 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-ink lg:mt-5 ${hover}`}
+          >
+            <GitHubIcon className="size-5" />
+            {codeLabel}
           </a>
         </div>
       </div>
