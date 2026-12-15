@@ -39,6 +39,36 @@ describe("experience (CV, filtered by the plan)", () => {
     expect(by.elev.role).toBe("Software Engineer");
   });
 
+  it("Ilia: first job, senior role, no metric, Jan 2026 to present", () => {
+    expect(experience.map((e: any) => e.id)).toEqual(["ilia", "qat", "supero", "elev"]);
+    expect(by.ilia).toMatchObject({ company: "Ilia", role: "Senior React Developer", start: { year: 2026, month: 1 }, end: null });
+    expect(by.ilia.highlights).toHaveLength(3);
+    expect(by.ilia.highlights.map((h: any) => h.metric)).toEqual([undefined, undefined, undefined]);
+    const en3 = by.ilia.highlights.map((h: any) => E.experience.highlights[h.id]).join(" ");
+    const pt3 = by.ilia.highlights.map((h: any) => P.experience.highlights[h.id]).join(" ");
+    expect(E.experience.items.ilia.summary).toMatch(/fintech MVP/);
+    expect(en3).toMatch(/Module Federation/);
+    expect(en3).toMatch(/GitHub Copilot/);
+    expect(P.experience.items.ilia.summary).toMatch(/fintech/);
+    expect(pt3).toMatch(/Module Federation/);
+    expect(pt3).toMatch(/GitHub Copilot/);
+  });
+
+  it("resume per language", () => {
+    expect(links.resume).toEqual({ en: "/Rafael_Mesquita_Resume_EN.pdf", pt: "/Rafael_Mesquita_CV_PT.pdf" });
+  });
+
+  it("Ilia skills", () => {
+    expect(D.placeNames.ilia).toBe("Ilia");
+    const all = Object.fromEntries(D.skillGroups.flatMap((g: any) => g.skills.map((s: any) => [s.name, s.usedIn])));
+    for (const n of ["NestJS", "React", "TypeScript", "Jest", "Micro-frontends"]) expect(all[n][0], n).toBe("ilia");
+    expect(all["GitHub Copilot"]).toEqual(["ilia"]);
+    expect(all["Nx"]).toEqual(["ilia", "yourview"]);
+    expect(all["Module Federation"]).toEqual(["ilia"]);
+    const ai = D.skillGroups.find((g: any) => g.id === "ai").skills;
+    expect(ai[ai.length - 1].name).toBe("GitHub Copilot");
+  });
+
   it("QAT Global: 35%, 15+ bugs in 2 days alone, code review", () => {
     expect(by.qat.highlights.map((h: any) => h.metric)).toEqual(["35%", "15+", undefined]);
     const text = by.qat.highlights.map((h: any) => `${h.metric ?? ""} ${E.experience.highlights[h.id]}`).join(" | ");
@@ -49,8 +79,8 @@ describe("experience (CV, filtered by the plan)", () => {
     expect(text).toMatch(/code review|reviewed/i);
   });
 
-  it("Supero: the four engagements, by client name only", () => {
-    expect(by.supero.engagements.map((x: any) => x.client)).toEqual(["Engie", "Engie", "Digitro", "Nestlé"]);
+  it("Supero: the three engagements, by client name only", () => {
+    expect(by.supero.engagements.map((x: any) => x.client)).toEqual(["Engie", "Engie", "Nestlé"]);
     const text = (id: string) => E.experience.engagements[id] as string;
     const ids = by.supero.engagements.map((x: any) => x.id);
     expect(text(ids[0])).toMatch(/first automated tests/i);
@@ -58,12 +88,11 @@ describe("experience (CV, filtered by the plan)", () => {
     expect(text(ids[0])).toMatch(/BDD/);
     expect(text(ids[1])).toMatch(/MVP/);
     expect(text(ids[1])).toMatch(/micro-?frontends?/i);
-    expect(text(ids[2])).toMatch(/dashboards?/i);
-    expect(text(ids[2])).toMatch(/WebSocket/);
-    expect(by.supero.engagements[3].metric).toBe("90%");
-    expect(text(ids[3])).toMatch(/React Native/);
-    expect(text(ids[3])).toMatch(/offline-first/i);
-    expect(text(ids[3])).toMatch(/rework/i);
+    expect(E.experience.items.supero.summary).toMatch(/^Three enterprise projects/);
+    expect(by.supero.engagements[2].metric).toBe("90%");
+    expect(text(ids[2])).toMatch(/React Native/);
+    expect(text(ids[2])).toMatch(/offline-first/i);
+    expect(text(ids[2])).toMatch(/rework/i);
   });
 
   it("Elev: Play Store, intern mentoring, Node and Postgres", () => {
@@ -83,9 +112,9 @@ describe("experience (CV, filtered by the plan)", () => {
     expect(exp).not.toMatch(/\b100%/);
   });
 
-  it("keeps the dates: Supero 10/2021 to 07/2023, QAT Global from 07/2023", () => {
+  it("keeps the dates: Supero 10/2021 to 07/2023, QAT Global 07/2023 to 01/2026", () => {
     expect(by.supero).toMatchObject({ start: { year: 2021, month: 10 }, end: { year: 2023, month: 7 } });
-    expect(by.qat).toMatchObject({ start: { year: 2023, month: 7 }, end: null });
+    expect(by.qat).toMatchObject({ start: { year: 2023, month: 7 }, end: { year: 2026, month: 1 } });
     expect(everything).not.toMatch(/01\/2024|Jan 2024/);
   });
 

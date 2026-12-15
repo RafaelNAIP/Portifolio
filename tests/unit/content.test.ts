@@ -54,7 +54,8 @@ describe("translations", () => {
 describe("facts kept as they are on the live site", () => {
   it("experience dates", () => {
     const by = Object.fromEntries(experience.map((e) => [e.company, e]));
-    expect(by["QAT Global"]).toMatchObject({ start: { year: 2023, month: 7 }, end: null });
+    expect(by["Ilia"]).toMatchObject({ start: { year: 2026, month: 1 }, end: null });
+    expect(by["QAT Global"]).toMatchObject({ start: { year: 2023, month: 7 }, end: { year: 2026, month: 1 } });
     expect(by["Supero"]).toMatchObject({ start: { year: 2021, month: 10 }, end: { year: 2023, month: 7 } });
     expect(by["Elev"]).toMatchObject({ start: { year: 2020, month: 9 }, end: { year: 2021, month: 10 } });
   });
@@ -69,7 +70,7 @@ describe("facts kept as they are on the live site", () => {
     expect(links).toMatchObject({
       linkedin: "https://www.linkedin.com/in/rafael-mesquita-9b8798193/",
       github: "https://github.com/RafaelNAIP",
-      resume: "/CV_Rafael_Mesquita.pdf",
+      resume: { en: "/Rafael_Mesquita_Resume_EN.pdf", pt: "/Rafael_Mesquita_CV_PT.pdf" },
     });
   });
   it("English text of the live site is unchanged", () => {

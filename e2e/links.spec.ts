@@ -10,8 +10,8 @@ test("header links are real anchors with names", async ({ page }) => {
   const github = page.locator("header").getByRole("link", { name: /^github$/i });
   await expect(github).toHaveAttribute("href", "https://github.com/RafaelNAIP");
   const resume = page.getByRole("link", { name: /resume/i });
-  await expect(resume).toHaveAttribute("href", "/CV_Rafael_Mesquita.pdf");
-  await expect(resume).toHaveAttribute("download", /.*/);
+  await expect(resume).toHaveAttribute("href", "/Rafael_Mesquita_Resume_EN.pdf");
+  await expect(resume).toHaveAttribute("download", "Rafael_Mesquita_Resume_EN.pdf");
   expect(await resume.evaluate((e) => e.tagName)).toBe("A");
 });
 
@@ -61,4 +61,19 @@ test("no href contains _vercel_share", async ({ page }) => {
   const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   expect(hrefs.length).toBeGreaterThan(0);
   expect(hrefs.filter((h) => h!.includes("_vercel_share"))).toEqual([]);
+});
+
+test("resume PDFs are served and the old path redirects to the English one", async ({ request, page }) => {
+  for (const f of ["/Rafael_Mesquita_Resume_EN.pdf", "/Rafael_Mesquita_CV_PT.pdf"]) {
+    const res = await request.get(f);
+    expect(res.status(), f).toBe(200);
+    expect(res.headers()["content-type"], f).toContain("application/pdf");
+  }
+  const old = await request.get("/CV_Rafael_Mesquita.pdf", { maxRedirects: 0 });
+  expect(old.status()).toBe(308);
+  expect(old.headers()["location"]).toContain("/Rafael_Mesquita_Resume_EN.pdf");
+  await page.goto("/pt");
+  const pt = page.getByRole("link", { name: /baixar currículo/i });
+  await expect(pt).toHaveAttribute("href", "/Rafael_Mesquita_CV_PT.pdf");
+  await expect(pt).toHaveAttribute("download", "Rafael_Mesquita_CV_PT.pdf");
 });
