@@ -3,6 +3,7 @@ import type { ExperienceData, ProjectData, SkillGroup } from "./types";
 export const siteName = "Rafael Mesquita";
 
 export const links = {
+  site: "https://rafaelmesquita.vercel.app",
   linkedin: "https://www.linkedin.com/in/rafael-mesquita-9b8798193/",
   github: "https://github.com/RafaelNAIP",
   resume: { en: "/Rafael_Mesquita_Resume_EN.pdf", pt: "/Rafael_Mesquita_CV_PT.pdf" },

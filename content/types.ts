@@ -115,4 +115,6 @@ export interface Content {
   education: { heading: string; degree: string; location: string };
   contact: { heading: string; intro: string; emailLabel: string; photoAlt: string };
   footer: string;
+  /** Only the PDF resume (`npm run resume`) uses these; it takes everything else from above. */
+  resume: { title: string; summaryHeading: string; projectsHeading: string };
 }

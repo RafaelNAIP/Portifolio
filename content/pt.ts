@@ -141,4 +141,5 @@ export const pt: Content = {
     photoAlt: "Rafael Mesquita - Foto de perfil",
   },
   footer: "© 2026 Rafael Mesquita. Feito com Next.js e Tailwind CSS.",
+  resume: { title: "Currículo", summaryHeading: "Resumo", projectsHeading: "Projetos pessoais" },
 };
