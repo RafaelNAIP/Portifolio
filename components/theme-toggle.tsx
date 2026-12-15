@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MoonIcon, SunIcon } from "./icons";
 
 const isNight = () => document.documentElement.dataset.theme !== "light";
@@ -13,10 +13,16 @@ const isNight = () => document.documentElement.dataset.theme !== "light";
 export function ThemeToggle({ label }: { label: string }) {
   const [night, setNight] = useState<boolean | null>(null);
   useEffect(() => setNight(isNight()), []);
+  const done = useRef(0);
 
   function flip() {
     const next = isNight() ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    const root = document.documentElement;
+    // The colors cross-fade only for a click: the CSS transition exists just while this is set.
+    root.dataset.themeSwitching = "";
+    clearTimeout(done.current);
+    done.current = window.setTimeout(() => delete root.dataset.themeSwitching, 220);
+    root.dataset.theme = next;
     try {
       localStorage.setItem("theme", next);
     } catch {

@@ -13,7 +13,7 @@ test("the site opens in Noite whatever the system says; Dia only by the button",
   const page = await ctx.newPage();
   await page.goto("/");
   await page.getByRole("button", { name: /theme|tema/i }).click();
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(246, 243, 255)");
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(246, 243, 255)");
   await ctx.close();
 });
 
@@ -23,12 +23,12 @@ test("body uses Figtree and headings use Chakra Petch", async ({ page }) => {
   const body = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
   const h2 = await page.evaluate(() => getComputedStyle(document.querySelector("h2")!).fontFamily);
   expect(body).toMatch(/figtree/i);
-  expect(h2).toMatch(/chakra petch/i);
+  expect(h2).toMatch(/chakra ?petch/i);
   const loaded = await page.evaluate(() =>
     [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "")),
   );
   expect(loaded.join(",")).toMatch(/figtree/i);
-  expect(loaded.join(",")).toMatch(/chakra petch/i);
+  expect(loaded.join(",")).toMatch(/chakra ?petch/i);
 });
 
 test("base text is 17px with line-height 1.6", async ({ page }) => {

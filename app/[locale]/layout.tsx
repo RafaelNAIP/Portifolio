@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Chakra_Petch, Figtree } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -8,23 +8,27 @@ import type { Locale } from "@/content/types";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const chakraPetch = Chakra_Petch({
+// Files from the official @fontsource packages (latin subset, which covers Portuguese), with their OFL
+// licenses next to them. Local files: the build asks Google for nothing.
+const chakraPetch = localFont({
+  src: "../fonts/chakra-petch-latin-600.woff2",
   weight: "600",
-  subsets: ["latin"],
   variable: "--font-chakra-petch",
   display: "swap",
 });
 
-const figtree = Figtree({
-  weight: ["400", "600"],
-  subsets: ["latin"],
+const figtree = localFont({
+  src: [
+    { path: "../fonts/figtree-latin-400.woff2", weight: "400" },
+    { path: "../fonts/figtree-latin-600.woff2", weight: "600" },
+  ],
   variable: "--font-figtree",
   display: "swap",
 });
 
 /** Applies the saved theme before the first paint (no flash). Without a choice the site is Noite. */
 const themeScript =
-  '(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()';
+  '(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

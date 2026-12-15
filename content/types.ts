@@ -65,6 +65,7 @@ export interface Content {
     otherLanguageShort: string;
     otherLanguageName: string;
   };
+  trail: { label: string; home: string };
   hero: { title: string; support: string; projectsCta: string; resumeCta: string };
   caseStudy: {
     tagline: string;

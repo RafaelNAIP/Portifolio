@@ -18,11 +18,11 @@ test.describe("theme button", () => {
       await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
       await toggle(page).click();
       expect(await attr(page)).toBe("light");
-      expect(await bg(page)).toBe(DAY_BG);
+      await expect.poll(() => bg(page)).toBe(DAY_BG);
       await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
       await toggle(page).click();
       expect(await attr(page)).toBe("dark");
-      expect(await bg(page)).toBe(NIGHT_BG);
+      await expect.poll(() => bg(page)).toBe(NIGHT_BG);
       await ctx.close();
     }
   });
@@ -32,7 +32,7 @@ test.describe("theme button", () => {
     const page = await ctx.newPage();
     await page.goto("/");
     await toggle(page).click();
-    expect(await bg(page)).toBe(DAY_BG);
+    await expect.poll(() => bg(page)).toBe(DAY_BG);
     await page.reload();
     expect(await attr(page)).toBe("light");
     expect(await bg(page)).toBe(DAY_BG);
@@ -84,7 +84,7 @@ test.describe("theme button", () => {
     await toggle(page).focus();
     await expect(toggle(page)).toBeFocused();
     await page.keyboard.press("Space");
-    expect(await bg(page)).toBe(DAY_BG);
+    await expect.poll(() => bg(page)).toBe(DAY_BG);
     await ctx.close();
   });
 
@@ -95,6 +95,9 @@ test.describe("theme button", () => {
         const page = await ctx.newPage();
         await page.goto(path);
         await toggle(page).click();
+        await expect
+          .poll(() => page.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSTransition).length))
+          .toBe(0);
         const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "best-practice"]).analyze();
         expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
         await ctx.close();

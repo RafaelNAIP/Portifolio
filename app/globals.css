@@ -87,7 +87,7 @@
 }
 
 html {
-  scroll-padding-top: 1rem;
+  scroll-padding-top: calc(var(--trail-bar) + 1rem);
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -97,3 +97,174 @@ html {
 .theme-sun { display: none; }
 :root[data-theme="light"] .theme-moon { display: none; }
 :root[data-theme="light"] .theme-sun { display: block; }
+
+/*
+  The trail: seven houses and the pawn (components/trail.tsx). Below 1280px it is a 44px bar that
+  sticks to the top; from 1280px, where the margin is free, a rail on the right side.
+*/
+:root { --trail-bar: 45px; }
+.trail { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--border-control); }
+.trail-track { position: relative; max-width: 28rem; margin-inline: auto; }
+.trail ol { display: flex; }
+.trail li { flex: 1; }
+.trail a { position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+.trail a:focus-visible { outline-offset: -3px; }
+/* The path between two houses. */
+.trail li + li a::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(-50% + 14px);
+  width: calc(100% - 28px);
+  border-top: 2px dashed var(--border-control);
+}
+.trail-house {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  aspect-ratio: 1;
+  border: 2px solid var(--border-control);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font: 600 14px/1 var(--font-chakra-petch), ui-sans-serif, sans-serif;
+}
+.trail-house[data-milestone] { border-color: var(--mark); }
+.trail a[aria-current] .trail-house { color: transparent; } /* the pawn stands there */
+.trail-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.trail-pawn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: calc(100% / 7);
+  min-height: 44px;
+  pointer-events: none;
+  transform: translateX(calc(var(--i) * 100%));
+}
+.trail-pawn svg { width: 24px; aspect-ratio: 48 / 67; }
+@media (prefers-reduced-motion: no-preference) {
+  .trail-pawn { transition: transform 350ms ease; }
+}
+@media (min-width: 1280px) {
+  :root { --trail-bar: 0px; }
+  .trail { position: fixed; top: 50%; right: 12px; transform: translateY(-50%); border: 0; background: none; }
+  .trail-track { width: 44px; }
+  .trail ol { flex-direction: column; }
+  .trail li { flex: none; }
+  .trail li + li a::before {
+    top: -8px;
+    left: calc(50% - 1px);
+    width: auto;
+    border-top: 0;
+    border-left: 2px dashed var(--border-control);
+    min-height: 16px;
+  }
+  .trail-pawn { width: 44px; transform: translateY(calc(var(--i) * 100%)); }
+  .trail a:hover .trail-name,
+  .trail a:focus-visible .trail-name {
+    right: calc(100% + 4px);
+    width: auto;
+    height: auto;
+    clip-path: none;
+    padding: 4px 8px;
+    border: 1px solid var(--border-control);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+/*
+  Opening (900ms, once): the houses of the board fit in one after the other, then the pawn drops.
+  CSS only; "js" is set before the first paint, so there is no hidden frame without JavaScript.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .js .board-house {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: house-in 240ms cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--i) * 80ms) both;
+  }
+  .js .board-pawn { animation: pawn-drop 340ms cubic-bezier(0.3, 0.9, 0.4, 1.2) 560ms both; }
+}
+@keyframes house-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pawn-drop {
+  from { opacity: 0; transform: translateY(-48px); }
+  to { opacity: 1; transform: none; }
+}
+
+/*
+  Example chat (2s, once, when it shows up): the words appear one by one, then the seal lights.
+  Only screen with motion ever hides anything; see components/use-reveal-once.ts.
+*/
+.chat-typed { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal] .chat-answer { opacity: 0; }
+  [data-reveal] .chat-typed { display: block; position: absolute; inset: 0; user-select: none; pointer-events: none; }
+  [data-reveal="pending"] .chat-word,
+  [data-reveal="pending"] .chat-seal { opacity: 0; }
+  [data-reveal="play"] .chat-word { animation: fade-in 200ms ease var(--delay) both; }
+  [data-reveal="play"] .chat-seal { animation: seal-on 400ms ease-out 1600ms both; }
+  [data-reveal="play"] .chat-seal::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 2px solid var(--text);
+    border-radius: 8px;
+    opacity: 0;
+    animation: seal-ring 400ms ease-out 1600ms;
+  }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes seal-on {
+  from { opacity: 0; transform: scale(1.3); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes seal-ring {
+  0% { opacity: 0; transform: scale(0.9); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+/* Token bars grow to their value (600ms, once, when the row shows up). */
+.token-bar { transform-origin: left; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"] .token-bar { transform: scaleX(0); }
+  [data-reveal="play"] .token-bar { animation: grow 600ms ease-out both; }
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+
+/* A clickable project card lifts under the mouse and with keyboard focus inside (160ms). */
+@media (prefers-reduced-motion: no-preference) {
+  .project-card { transition: transform 160ms ease; }
+  .project-card:has(:focus-visible) { transform: translateY(-4px); }
+  @media (hover: hover) {
+    /* The hover is read on the cell, which does not move, so the lift cannot flicker at the edge. */
+    .project-cell:hover > .project-card { transform: translateY(-4px); }
+  }
+
+  /* Theme button: the only animation of color, and only while it is switching (theme-toggle.tsx). */
+  :root[data-theme-switching],
+  :root[data-theme-switching] *,
+  :root[data-theme-switching] *::before,
+  :root[data-theme-switching] *::after {
+    transition:
+      color 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      fill 200ms ease,
+      stroke 200ms ease !important;
+  }
+}

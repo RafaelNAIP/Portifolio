@@ -16,6 +16,7 @@ export const en: Content = {
     otherLanguageShort: "PT",
     otherLanguageName: "Português",
   },
+  trail: { label: "Page sections", home: "Home" },
   hero: {
     title: "Fullstack engineer building AI products people can check",
     support:

@@ -1,6 +1,10 @@
+import type { CSSProperties } from "react";
+import { PawnShape } from "./pawn";
+
 /**
- * The board: seven houses, one per section of the page. Still for now (Phase 2);
- * the pawn walks it in Phase 3. The career house is pink, the pawn is yellow.
+ * The board: seven houses, one per section of the page. The career house is pink, the pawn is yellow.
+ * On load the houses fit in and the pawn drops on the first (CSS in globals.css); the walk is the
+ * trail's job (trail.tsx).
  */
 const SIZE = 80;
 const STEP = 92;
@@ -28,7 +32,7 @@ export function Board({ className = "" }: { className?: string }) {
       className={`h-auto w-full ${className}`}
     >
       {HOUSES.map(([col, row], i) => (
-        <g key={i}>
+        <g key={i} data-house className="board-house" style={{ "--i": i } as CSSProperties}>
           <rect
             x={x(col)}
             y={y(row)}
@@ -51,15 +55,10 @@ export function Board({ className = "" }: { className?: string }) {
         </g>
       ))}
       <g data-pawn transform={`translate(${x(0) + SIZE / 2} ${y(0) + SIZE / 2 - 4})`}>
-        <ellipse data-pawn-body cx={0} cy={26} rx={22} ry={8} strokeWidth={3} className="fill-pawn stroke-pawn-edge" />
-        <path
-          data-pawn-body
-          d="M-13 26 C-9 8 -6 2 -6 -6 L6 -6 C6 2 9 8 13 26 Z"
-          strokeWidth={3}
-          strokeLinejoin="round"
-          className="fill-pawn stroke-pawn-edge"
-        />
-        <circle data-pawn-body cx={0} cy={-17} r={12} strokeWidth={3} className="fill-pawn stroke-pawn-edge" />
+        {/* The inner group drops; the outer one holds the position. */}
+        <g data-pawn-drop className="board-pawn">
+          <PawnShape />
+        </g>
       </g>
     </svg>
   );
