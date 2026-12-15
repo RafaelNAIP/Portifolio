@@ -16,6 +16,7 @@ export const pt: Content = {
     otherLanguageShort: "EN",
     otherLanguageName: "English",
   },
+  trail: { label: "Seções da página", home: "Início" },
   hero: {
     title: "Engenheiro fullstack. Faço produtos com IA que mostram a fonte",
     support:
