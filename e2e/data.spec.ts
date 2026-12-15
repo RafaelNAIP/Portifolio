@@ -31,7 +31,7 @@ for (const [company, dates] of [
 
 test("Home says six years", async ({ page }) => {
   const text = (await page.locator("#home").innerText()).replace(/\s+/g, " ");
-  expect(text).toContain("Six years");
+  expect(text).toContain("Over six years");
   expect(text).not.toContain("five years");
 });
 

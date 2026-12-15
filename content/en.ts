@@ -20,7 +20,7 @@ export const en: Content = {
   hero: {
     title: "Fullstack engineer building AI products people can check",
     support:
-      "Six years shipping React and React Native to production. Now building with the Claude API, RAG, Next.js and NestJS, with tests first and evals before opinions.",
+      "Over six years shipping React and React Native to production. Now building with the Claude API, RAG, Next.js and NestJS, with tests first and evals before opinions.",
     projectsCta: "See the projects",
     resumeCta: "Download resume",
   },

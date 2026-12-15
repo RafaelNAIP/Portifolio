@@ -20,7 +20,7 @@ export const pt: Content = {
   hero: {
     title: "Engenheiro fullstack. Faço produtos com IA que mostram a fonte",
     support:
-      "Seis anos levando React e React Native para produção. Agora construo com a Claude API, RAG, Next.js e NestJS, com testes primeiro e evals antes de opiniões.",
+      "Mais de seis anos levando React e React Native para produção. Agora construo com a Claude API, RAG, Next.js e NestJS, com testes primeiro e evals antes de opiniões.",
     projectsCta: "Ver os projetos",
     resumeCta: "Baixar currículo",
   },
