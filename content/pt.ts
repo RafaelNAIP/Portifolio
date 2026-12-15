@@ -42,7 +42,7 @@ export const pt: Content = {
       fullManual: "Manual inteiro",
       metric: "Medida",
       tokens: "Tokens de entrada por pergunta",
-      correct: "Verificações aprovadas, últimas duas rodadas",
+      correct: "Verificações aprovadas",
       cost: "Custo das 44 perguntas, com cache quente",
       about: "cerca de",
       conclusion:

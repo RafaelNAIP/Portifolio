@@ -42,7 +42,7 @@ export const en: Content = {
       fullManual: "Full manual",
       metric: "Measure",
       tokens: "Input tokens per question",
-      correct: "Checks passed, last two rounds",
+      correct: "Checks passed",
       cost: "Cost of the 44 questions, warm cache",
       about: "about",
       conclusion:
