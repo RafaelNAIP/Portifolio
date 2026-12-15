@@ -8,21 +8,21 @@ const bg = (page: Page) => page.evaluate(() => getComputedStyle(document.body).b
 const attr = (page: Page) => page.evaluate(() => document.documentElement.getAttribute("data-theme"));
 
 test.describe("theme button", () => {
-  test("starts on the system theme and flips it, with the button announcing its state", async ({ browser }) => {
-    for (const [scheme, first, second, firstBg, secondBg] of [
-      ["dark", "dark", "light", NIGHT_BG, DAY_BG],
-      ["light", "light", "dark", DAY_BG, NIGHT_BG],
-    ] as const) {
+  test("starts on Noite with a dark or a light system, flips to Dia and back, announcing its state", async ({ browser }) => {
+    for (const scheme of ["dark", "light"] as const) {
       const ctx = await browser.newContext({ colorScheme: scheme });
       const page = await ctx.newPage();
       await page.goto("/");
-      expect(await bg(page), scheme).toBe(firstBg);
+      expect(await bg(page), scheme).toBe(NIGHT_BG);
       await expect(toggle(page)).toHaveCount(1);
-      await expect(toggle(page)).toHaveAttribute("aria-pressed", first === "dark" ? "true" : "false");
+      await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
       await toggle(page).click();
-      expect(await attr(page)).toBe(second);
-      expect(await bg(page)).toBe(secondBg);
-      await expect(toggle(page)).toHaveAttribute("aria-pressed", second === "dark" ? "true" : "false");
+      expect(await attr(page)).toBe("light");
+      expect(await bg(page)).toBe(DAY_BG);
+      await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
+      await toggle(page).click();
+      expect(await attr(page)).toBe("dark");
+      expect(await bg(page)).toBe(NIGHT_BG);
       await ctx.close();
     }
   });
@@ -42,22 +42,22 @@ test.describe("theme button", () => {
     await ctx.close();
   });
 
-  test("a stored choice wins over the system, and a broken value is ignored", async ({ browser }) => {
+  test("a stored choice wins over the system, and a broken value falls back to Noite", async ({ browser }) => {
     const ctx = await browser.newContext({ colorScheme: "light" });
     const page = await ctx.newPage();
     // Seed once: the init script runs again on every navigation, and the reload must see the broken value.
     await page.addInitScript(() => {
       if (!sessionStorage.getItem("seeded")) {
         sessionStorage.setItem("seeded", "1");
-        localStorage.setItem("theme", "dark");
+        localStorage.setItem("theme", "light");
       }
     });
     await page.goto("/");
-    expect(await bg(page)).toBe(NIGHT_BG);
+    expect(await bg(page)).toBe(DAY_BG);
     await page.evaluate(() => localStorage.setItem("theme", "banana"));
     await page.reload();
     expect(await attr(page)).toBeNull();
-    expect(await bg(page)).toBe(DAY_BG);
+    expect(await bg(page)).toBe(NIGHT_BG);
     await ctx.close();
   });
 
@@ -113,6 +113,9 @@ const COLORS = {
 for (const scheme of ["dark", "light"] as const) {
   test.describe(`color roles in ${scheme === "dark" ? "Noite" : "Dia"}`, () => {
     test.use({ colorScheme: scheme });
+    test.beforeEach(async ({ page }) => {
+      if (scheme === "light") await page.addInitScript(() => localStorage.setItem("theme", "light"));
+    });
 
     for (const path of ["/", "/pt"]) {
       test(`action color only on links, buttons and the pawn (${path})`, async ({ page }) => {
@@ -189,6 +192,7 @@ test("the pawn is yellow in both themes and has a dark outline only in Dia", asy
   ] as const) {
     const ctx = await browser.newContext({ colorScheme: scheme });
     const page = await ctx.newPage();
+    if (scheme === "light") await page.addInitScript(() => localStorage.setItem("theme", "light"));
     await page.goto("/");
     const pawn = await page.locator("[data-pawn] [data-pawn-body]").first().evaluate((el) => {
       const cs = getComputedStyle(el);

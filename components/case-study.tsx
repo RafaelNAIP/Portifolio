@@ -12,7 +12,7 @@ const project = projects.find((p) => p.id === "easyboardgame")!;
 function ExampleChat({ content }: { content: Content }) {
   const { chat } = content.caseStudy;
   return (
-    <figure aria-labelledby="chat-caption" className="flex flex-col gap-4 rounded-xl border border-line p-4 md:p-6">
+    <figure aria-labelledby="chat-caption" className="flex flex-col gap-4 rounded-xl border border-line p-4 md:p-6 lg:self-start">
       <figcaption id="chat-caption" className="text-sm text-muted">
         <span className="font-semibold text-ink">{chat.caption}</span> · {chat.game}
       </figcaption>
@@ -31,7 +31,7 @@ function ExampleChat({ content }: { content: Content }) {
   );
 }
 
-function Compare({ locale, content }: { locale: Locale; content: Content }) {
+function CompareTable({ locale, content }: { locale: Locale; content: Content }) {
   const { compare } = content.caseStudy;
   const { evals } = caseStudy;
   const cut = Math.round((1 - evals.rag.tokens / evals.fullContext.tokens) * 100);
@@ -95,7 +95,15 @@ function Compare({ locale, content }: { locale: Locale; content: Content }) {
           </tr>
         </tbody>
       </table>
-      <p className="mt-6 max-w-[65ch] text-base text-ink">{compare.conclusion}</p>
+    </div>
+  );
+}
+
+function Verdict({ content }: { content: Content }) {
+  const { compare } = content.caseStudy;
+  return (
+    <div>
+      <p className="max-w-[65ch] text-base text-ink">{compare.conclusion}</p>
       <p className="mt-3 max-w-[65ch] text-base text-muted">{compare.failures}</p>
     </div>
   );
@@ -109,7 +117,7 @@ export function CaseStudy({ locale, content }: { locale: Locale; content: Conten
       title={project.title}
       intro={<p className="mt-3 max-w-[65ch] text-xl text-muted">{cs.tagline}</p>}
     >
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+      <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:gap-y-14">
         <div>
           <p className="max-w-[65ch] text-base text-ink">{p.items.easyboardgame.description}</p>
           <ul aria-label={p.techLabel} className="mt-4 flex flex-wrap gap-2">
@@ -120,15 +128,14 @@ export function CaseStudy({ locale, content }: { locale: Locale; content: Conten
             ))}
           </ul>
           <ProjectLinks project={project} content={content} />
-          <div className="mt-8 overflow-hidden rounded-xl border border-line">
-            <ProjectMedia project={project} sizes="(min-width: 1024px) 45vw, 100vw" edge={false} />
-          </div>
+        </div>
+        <div className="overflow-hidden rounded-xl border border-line">
+          <ProjectMedia project={project} sizes="(min-width: 1024px) 45vw, 100vw" edge={false} />
         </div>
         <ExampleChat content={content} />
-      </div>
-      <div className="mt-12 md:mt-16">
-        <Compare locale={locale} content={content} />
-        <p className="mt-6 max-w-[65ch] rounded-md border border-dashed border-line px-4 py-3 text-base text-ink">
+        <CompareTable locale={locale} content={content} />
+        <Verdict content={content} />
+        <p className="max-w-[65ch] rounded-md border border-dashed border-line px-4 py-3 text-base text-ink">
           {cs.ragStatus}
         </p>
       </div>

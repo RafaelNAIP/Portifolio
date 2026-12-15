@@ -74,10 +74,12 @@ test.describe("EasyBoardGame case study", () => {
     await expect(table.getByRole("columnheader", { name: "RAG", exact: true })).toHaveCount(1);
     const text = (await table.innerText()).replace(/\s+/g, " ");
     expect(text).toContain("48.8k");
-    expect(text).toMatch(/7k/);
+    expect(text).toContain("8.1k");
     expect(text).toContain("44/44");
-    expect(text).toContain("38/44");
-    await expect(s).toContainText("86%");
+    expect(text).toContain("43/44");
+    expect(text).not.toMatch(/38\/44|86%/);
+    await expect(s).toContainText("83%");
+    await expect(s).toContainText(/two rounds in a row/i);
     await expect(s).toContainText(/built and evaluated/i);
     await expect(s).toContainText(/not turned on/i);
     await expect(s).toContainText(/none invented a rule/i);
@@ -91,9 +93,11 @@ test.describe("EasyBoardGame case study", () => {
     await expect(chat.locator("[data-source]")).toHaveText("§3 · p. 3");
     const text = (await s.getByRole("table").innerText()).replace(/\s+/g, " ");
     expect(text).toContain("48,8 mil");
+    expect(text).toContain("8,1 mil");
     expect(text).toContain("44/44");
-    expect(text).toContain("38/44");
-    await expect(s).toContainText("86%");
+    expect(text).toContain("43/44");
+    await expect(s).toContainText("83%");
+    await expect(s).toContainText(/duas rodadas seguidas/i);
     await expect(s).toContainText(/não está ligad/i);
   });
 

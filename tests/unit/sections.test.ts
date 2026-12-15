@@ -155,26 +155,40 @@ describe("projects", () => {
 });
 
 describe("EasyBoardGame case study", () => {
-  it("numbers match docs/RESULTADOS.md of the EasyBoardGame repository (Fase R)", () => {
+  it("numbers match docs/decisions/rag-vs-full-context.md (Fase R, item 6: last two rounds)", () => {
     expect(D.caseStudy.evals).toEqual({
       questions: 44,
       fullContext: { tokens: 48_800, correct: 44, costUsd: 0.046 },
-      rag: { tokens: 7_000, correct: 38, costUsd: 0.036 },
+      rag: { tokens: 8_100, correct: 43, costUsd: 0.045 },
     });
   });
 
-  it("the token cut is 86%, from the same numbers", () => {
+  it("does not carry the old numbers (38/44, -86%, 7k tokens, US$ 0.036)", () => {
+    const text = JSON.stringify([E.caseStudy, P.caseStudy, D.caseStudy]);
+    expect(text).not.toMatch(/86%|38 (of|das)|\b38\b|7_?000|0\.036/);
+  });
+
+  it("the token cut is 83%, from the same numbers", () => {
     const { fullContext, rag } = D.caseStudy.evals;
-    expect(Math.round((1 - rag.tokens / fullContext.tokens) * 100)).toBe(86);
-    expect(E.caseStudy.compare.conclusion).toMatch(/86%/);
-    expect(P.caseStudy.compare.conclusion).toMatch(/86%/);
+    expect(Math.round((1 - rag.tokens / fullContext.tokens) * 100)).toBe(83);
+    expect(E.caseStudy.compare.conclusion).toMatch(/83%/);
+    expect(P.caseStudy.compare.conclusion).toMatch(/83%/);
+  });
+
+  it("the conclusion gives the right reason: no two passing rounds in a row (not 'must hit 44/44')", () => {
+    expect(E.caseStudy.compare.conclusion).toMatch(/two rounds in a row/i);
+    expect(P.caseStudy.compare.conclusion).toMatch(/duas rodadas seguidas/i);
+    expect(E.caseStudy.compare.conclusion).not.toMatch(/passes all of them|all 44|44 of 44 to/i);
+    expect(P.caseStudy.compare.conclusion).not.toMatch(/passar em todas/i);
   });
 
   it("formats numbers per language", () => {
     expect(formatThousands("en", 48_800)).toBe("48.8k");
     expect(formatThousands("pt", 48_800)).toBe("48,8 mil");
-    expect(formatThousands("en", 7_000)).toBe("7k");
-    expect(formatThousands("pt", 7_000)).toBe("7 mil");
+    expect(formatThousands("en", 8_100)).toBe("8.1k");
+    expect(formatThousands("pt", 8_100)).toBe("8,1 mil");
+    expect(formatUsd("en", 0.045)).toBe("$0.045");
+    expect(formatUsd("pt", 0.045)).toBe("US$ 0,045");
     expect(formatUsd("en", 0.046)).toBe("$0.046");
     expect(formatUsd("pt", 0.046)).toBe("US$ 0,046");
   });
@@ -198,9 +212,12 @@ describe("EasyBoardGame case study", () => {
     expect(P.caseStudy.ragStatus).toMatch(/não está ligad/i);
   });
 
-  it("states that the failures were wording, not invented rules", () => {
+  it("states that the only failure of each round was wording, not an invented rule", () => {
+    expect(E.caseStudy.compare.failures).toMatch(/only failure/i);
     expect(E.caseStudy.compare.failures).toMatch(/none invented a rule/i);
+    expect(P.caseStudy.compare.failures).toMatch(/única falha/i);
     expect(P.caseStudy.compare.failures).toMatch(/nenhuma inventou/i);
+    expect(E.caseStudy.compare.failures).not.toMatch(/All 6/);
   });
 });
 
@@ -227,6 +244,12 @@ describe("skills", () => {
     for (const n of ["React", "React Native", "Next.js", "NestJS", "TypeScript", "Claude API", "PostgreSQL", "Playwright"]) {
       expect(names, n).toContain(n);
     }
+  });
+});
+
+describe("skills order", () => {
+  it("AI, backend, frontend, mobile, testing", () => {
+    expect(D.skillGroups.map((g: any) => g.id)).toEqual(["ai", "backend", "frontend", "mobile", "quality"]);
   });
 });
 
@@ -265,6 +288,14 @@ describe("page rules", () => {
         .map(({ f, i }) => `${f}:${i + 1}`),
     );
     expect(bad).toEqual([]);
+  });
+
+  it("the site opens in Noite whatever the system says (the button keeps the choice)", () => {
+    const css = readFileSync("app/globals.css", "utf8");
+    expect(css).toMatch(/:root\s*\{[^}]*color-scheme:\s*dark;/);
+    expect(css).not.toMatch(/color-scheme:\s*light dark/);
+    expect(css).not.toMatch(/prefers-color-scheme/);
+    expect(readFileSync("components/theme-toggle.tsx", "utf8")).not.toMatch(/matchMedia|prefers-color-scheme/);
   });
 
   it("the theme is set before paint by an inline script, not by React", () => {

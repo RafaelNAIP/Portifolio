@@ -42,13 +42,13 @@ export const pt: Content = {
       fullManual: "Manual inteiro",
       metric: "Medida",
       tokens: "Tokens de entrada por pergunta",
-      correct: "Verificações aprovadas, rodada final",
+      correct: "Verificações aprovadas, últimas duas rodadas",
       cost: "Custo das 44 perguntas, com cache quente",
       about: "cerca de",
       conclusion:
-        "O RAG gastou 86% menos tokens e, mesmo assim, o manual inteiro continuou como padrão: na rodada final o RAG passou em 38 das 44 verificações e o manual inteiro em 44 de 44. O RAG só vai ao ar depois de passar em todas.",
+        "O RAG gastou 83% menos tokens e, mesmo assim, o manual inteiro continuou como padrão: o RAG ainda não passou no gabarito em duas rodadas seguidas. Nas duas últimas ele fez 43 de 44, uma rodada aprovada e outra reprovada, contra 44 de 44 do manual inteiro.",
       failures:
-        "As 6 falhas foram de redação: a resposta falava em “os trechos que tenho”. Nenhuma inventou regra.",
+        "A única falha de cada uma dessas rodadas foi de redação: a resposta falou em “trechos” para a pessoa. Nenhuma inventou regra.",
     },
   },
   projects: {

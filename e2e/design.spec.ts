@@ -1,13 +1,20 @@
 import { test, expect } from "@playwright/test";
 
-test("page background follows the system theme (Noite / Dia tokens)", async ({ browser }) => {
-  for (const [scheme, rgb] of [["dark", "rgb(29, 20, 64)"], ["light", "rgb(246, 243, 255)"]] as const) {
+test("the site opens in Noite whatever the system says; Dia only by the button", async ({ browser }) => {
+  for (const scheme of ["dark", "light"] as const) {
     const ctx = await browser.newContext({ colorScheme: scheme });
     const page = await ctx.newPage();
     await page.goto("/");
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), scheme).toBe(rgb);
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), scheme).toBe("rgb(29, 20, 64)");
+    expect(await page.evaluate(() => document.documentElement.getAttribute("data-theme"))).toBeNull();
     await ctx.close();
   }
+  const ctx = await browser.newContext({ colorScheme: "light" });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await page.getByRole("button", { name: /theme|tema/i }).click();
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(246, 243, 255)");
+  await ctx.close();
 });
 
 test("body uses Figtree and headings use Chakra Petch", async ({ page }) => {

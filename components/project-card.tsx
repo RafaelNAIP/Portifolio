@@ -5,8 +5,8 @@ import { tag } from "./ui";
 
 /**
  * A card only when there is something to click. Yourview has no link yet, so it is an
- * outlined box with the "in construction" seal. The wide variant puts the links under the
- * image and the text beside them; on a phone it is the same stack as the others.
+ * outlined box with the "in construction" seal. The wide variant puts the image beside the
+ * text on a desktop, filling the card height; the buttons always sit under the tags.
  */
 export function ProjectCard({ project, content, wide = false }: { project: ProjectData; content: Content; wide?: boolean }) {
   const { description } = content.projects.items[project.id];
@@ -17,13 +17,17 @@ export function ProjectCard({ project, content, wide = false }: { project: Proje
     <article
       aria-labelledby={titleId}
       className={`flex flex-col overflow-hidden rounded-xl border border-line ${clickable ? "bg-surface" : "border-dashed"} ${
-        wide ? "lg:grid lg:grid-cols-[3fr_2fr] lg:grid-rows-[auto_1fr]" : ""
+        wide ? "lg:grid lg:grid-cols-[3fr_2fr]" : ""
       }`}
     >
-      <div className={wide ? "lg:col-start-1 lg:row-start-1" : ""}>
-        <ProjectMedia project={project} sizes={wide ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"} />
+      <div className={wide ? "lg:self-stretch" : ""}>
+        <ProjectMedia
+          project={project}
+          stretch={wide}
+          sizes={wide ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"}
+        />
       </div>
-      <div className={`p-5 md:p-6 ${wide ? "lg:col-start-2 lg:row-span-2 lg:row-start-1" : ""}`}>
+      <div className="flex flex-1 flex-col p-5 md:p-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h3 id={titleId} className="text-xl text-ink">
             {project.title}
@@ -42,12 +46,12 @@ export function ProjectCard({ project, content, wide = false }: { project: Proje
             </li>
           ))}
         </ul>
+        {clickable && (
+          <div className="mt-auto pt-6">
+            <ProjectLinks project={project} content={content} className="" />
+          </div>
+        )}
       </div>
-      {clickable && (
-        <div className={`px-5 pb-5 md:px-6 md:pb-6 ${wide ? "lg:col-start-1 lg:row-start-2 lg:self-start" : "mt-auto"}`}>
-          <ProjectLinks project={project} content={content} className="" />
-        </div>
-      )}
     </article>
   );
 }

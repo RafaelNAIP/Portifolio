@@ -3,15 +3,12 @@
 import { useEffect, useState } from "react";
 import { MoonIcon, SunIcon } from "./icons";
 
-const isNight = () => {
-  const chosen = document.documentElement.dataset.theme;
-  return chosen ? chosen === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-};
+const isNight = () => document.documentElement.dataset.theme !== "light";
 
 /**
  * Night/Day switch. The choice lives in localStorage ("theme") and in `data-theme` on <html>;
  * the inline script in the layout applies it before the first paint, so there is no flash.
- * Without a choice the page follows the system. Pressed = Night.
+ * Without a saved choice the page is always Noite, whatever the system says. Pressed = Night.
  */
 export function ThemeToggle({ label }: { label: string }) {
   const [night, setNight] = useState<boolean | null>(null);

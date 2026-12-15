@@ -2,11 +2,12 @@
 
 /*
   Design tokens. Source of truth: PLANO.md, section 4.
-  Each color is light-dark(Dia, Noite) and follows the system theme.
+  Each color is light-dark(Dia, Noite). The site always opens in Noite; Dia is only the saved
+  choice of the theme button (data-theme="light"), whatever the system says.
   tests/unit/contrast.test.ts reads these lines and checks WCAG contrast.
 */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
   --bg: light-dark(#F6F3FF, #1D1440);
   --surface: light-dark(#FFFFFF, #2A1F5C);
@@ -28,7 +29,6 @@
 
 /* Set by the theme button (and by the inline script in the layout before paint). */
 :root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -97,7 +97,3 @@ html {
 .theme-sun { display: none; }
 :root[data-theme="light"] .theme-moon { display: none; }
 :root[data-theme="light"] .theme-sun { display: block; }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .theme-moon { display: none; }
-  :root:not([data-theme]) .theme-sun { display: block; }
-}

@@ -101,9 +101,11 @@ export const placeNames: Record<string, string> = {
 
 /**
  * EasyBoardGame case study.
- * Numbers: docs/RESULTADOS.md of the EasyBoardGame repository (Fase R, 6: Siege, 44 questions,
- * Haiku 5.5): full manual 48.8k input tokens per question, 44/44, US$ 0.046 for the 44 questions;
- * RAG about 7k tokens (-86%), 38/44 in the final round, US$ 0.036 with a warm cache.
+ * Numbers: docs/RESULTADOS.md and docs/decisions/rag-vs-full-context.md of the EasyBoardGame
+ * repository (Fase R, 6: Siege, 44 questions, Haiku 5.5). Full manual: 48.8k input tokens per
+ * question, 44/44, US$ 0.046 for the 44 questions. RAG: the last two rounds (item 6 of the
+ * closing of Fase R) got 43/44 each, about 8.1k input tokens (average, -83%), US$ 0.045; one of
+ * the two rounds passed the answer sheet, the other did not, so no two passing rounds in a row yet.
  * The chat is a real rule of the example game (manuais/exemplo/clean.md, "3. Turno", p. 3).
  */
 export const caseStudy = {
@@ -111,29 +113,20 @@ export const caseStudy = {
   evals: {
     questions: 44,
     fullContext: { tokens: 48_800, correct: 44, costUsd: 0.046 },
-    rag: { tokens: 7_000, correct: 38, costUsd: 0.036 },
+    rag: { tokens: 8_100, correct: 43, costUsd: 0.045 },
   },
 } as const;
 
 /** Each skill points to where it was used: a job or a project. */
 export const skillGroups: SkillGroup[] = [
   {
-    id: "frontend",
+    id: "ai",
     skills: [
-      { name: "React", usedIn: ["supero", "elev", "easyboardgame", "tower-defense"] },
-      { name: "Next.js", usedIn: ["supero", "easyboardgame", "monorepo"] },
-      { name: "TypeScript", usedIn: ["qat", "elev", "easyboardgame", "monorepo", "yourview", "tower-defense"] },
-      { name: "Angular", usedIn: ["yourview"] },
-      { name: "Redux", usedIn: ["qat", "elev"] },
-    ],
-  },
-  {
-    id: "mobile",
-    skills: [
-      { name: "React Native", usedIn: ["qat", "supero", "elev"] },
-      { name: "Expo", usedIn: ["qat"] },
-      { name: "Kotlin", usedIn: ["android"] },
-      { name: "Jetpack Compose", usedIn: ["android"] },
+      { name: "Claude API", usedIn: ["easyboardgame"] },
+      { name: "AI SDK", usedIn: ["easyboardgame"] },
+      { name: "RAG", usedIn: ["easyboardgame"] },
+      { name: "Prompt caching", usedIn: ["easyboardgame"] },
+      { name: "Evals", usedIn: ["easyboardgame"] },
     ],
   },
   {
@@ -151,13 +144,22 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    id: "ai",
+    id: "frontend",
     skills: [
-      { name: "Claude API", usedIn: ["easyboardgame"] },
-      { name: "AI SDK", usedIn: ["easyboardgame"] },
-      { name: "RAG", usedIn: ["easyboardgame"] },
-      { name: "Prompt caching", usedIn: ["easyboardgame"] },
-      { name: "Evals", usedIn: ["easyboardgame"] },
+      { name: "React", usedIn: ["supero", "elev", "easyboardgame", "tower-defense"] },
+      { name: "Next.js", usedIn: ["supero", "easyboardgame", "monorepo"] },
+      { name: "TypeScript", usedIn: ["qat", "elev", "easyboardgame", "monorepo", "yourview", "tower-defense"] },
+      { name: "Angular", usedIn: ["yourview"] },
+      { name: "Redux", usedIn: ["qat", "elev"] },
+    ],
+  },
+  {
+    id: "mobile",
+    skills: [
+      { name: "React Native", usedIn: ["qat", "supero", "elev"] },
+      { name: "Expo", usedIn: ["qat"] },
+      { name: "Kotlin", usedIn: ["android"] },
+      { name: "Jetpack Compose", usedIn: ["android"] },
     ],
   },
   {

@@ -42,13 +42,13 @@ export const en: Content = {
       fullManual: "Full manual",
       metric: "Measure",
       tokens: "Input tokens per question",
-      correct: "Checks passed, final round",
+      correct: "Checks passed, last two rounds",
       cost: "Cost of the 44 questions, warm cache",
       about: "about",
       conclusion:
-        "The RAG used 86% fewer tokens, and the full manual stayed the default anyway: in the final round the RAG passed 38 of 44 checks and the full manual 44 of 44. The RAG only goes live after it passes all of them.",
+        "The RAG used 83% fewer tokens, and the full manual stayed the default anyway: the RAG has not yet passed the answer checks in two rounds in a row. In the last two it got 43 of 44, one round passing and one failing, against 44 of 44 for the full manual.",
       failures:
-        "All 6 failures were wording: the answer talked about “the excerpts I have”. None invented a rule.",
+        "The only failure in each of those rounds was wording: the answer mentioned “excerpts” to the user. None invented a rule.",
     },
   },
   projects: {

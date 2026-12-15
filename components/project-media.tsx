@@ -1,21 +1,32 @@
 import Image from "next/image";
 import type { ProjectData } from "@/content/types";
 
-/** Every project gets the same 16:9 frame: a capture of its public site, or the site tokens. */
-export function ProjectMedia({ project, sizes, edge = true }: { project: ProjectData; sizes: string; edge?: boolean }) {
-  const border = edge ? "border-b border-line" : "";
+/**
+ * Every project gets the same 16:9 frame: a capture of its public site, or the site tokens.
+ * With `stretch` (wide card, desktop) the frame takes the height of the card instead.
+ */
+export function ProjectMedia({
+  project,
+  sizes,
+  edge = true,
+  stretch = false,
+}: {
+  project: ProjectData;
+  sizes: string;
+  edge?: boolean;
+  stretch?: boolean;
+}) {
+  const border = edge ? (stretch ? "border-b border-line lg:border-b-0 lg:border-r" : "border-b border-line") : "";
+  const frame = `relative aspect-video w-full overflow-hidden bg-bg ${border} ${stretch ? "lg:aspect-auto lg:h-full" : ""}`;
   if (project.image) {
     return (
-      <div className={`relative aspect-video w-full overflow-hidden ${border} bg-bg`}>
+      <div className={frame}>
         <Image src={project.image} alt={project.title} fill sizes={sizes} className="object-cover object-top" />
       </div>
     );
   }
   return (
-    <div
-      aria-hidden="true"
-      className={`relative grid aspect-video w-full place-items-center overflow-hidden ${border} bg-bg`}
-    >
+    <div aria-hidden="true" className={`${frame} grid place-items-center`}>
       <div
         className="absolute inset-0 opacity-40"
         style={{
