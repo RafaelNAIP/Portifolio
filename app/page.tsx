@@ -22,14 +22,14 @@ export default function Home() {
           companyName: 'QAT Global',
           description: 'Developed and implement mobile features aligned with business requirements and optimizing using React Native, Redux, Typescript and Expo.', 
           tags: ['React Native', 'Typescript', 'Redux', 'Expo', 'Jest'], 
-          time: { start: '2022', end: 'Present' }, 
+          time: { start: 'Jul 2023', end: 'Present' }, 
           title: 'Mobile Engineer (React Native)' }}  
         />
         <ExperienceCards experienceInfo={{ 
           companyName: 'Supero', 
           description: 'Contributed to 4 enterprise projects, where I introduced testing practices, optimized micro-frontend architectures, implemented real-time features using React, React Native, Next with Javascript and Typescript', 
           tags: ['React', 'NextJS', 'React Native', 'Jest', 'Typescript', 'React Testing Library', 'Material UI', 'WebSocket', 'Micro-frontend', 'AWS'], 
-          time: { start: '2021', end: '2023' }, 
+          time: { start: 'Oct 2021', end: 'Jul 2023' }, 
           title: 'Senior Frontend Developer' 
           }} 
           />
@@ -37,20 +37,20 @@ export default function Home() {
           companyName: 'Elev', 
           description: 'Designed and implemented a health tech application that delivers food based on user preferences and allergies, using React Native, React, Redux and Typescript', 
           tags: ['React', 'React Native', 'Typescript', 'WebSocket', 'NodeJS', 'Postgress', 'Play Store'], 
-          time: { start: '2020', end: '2021' }, 
+          time: { start: 'Sep 2020', end: 'Oct 2021' }, 
           title: 'Fullstack Developer' 
           }} />
         <h2 className="text-2xl lg:text-3xl font-bold text-center mb-8 lg:mb-12 font-[family-name:var(--font-playfair)] mt-20 lg:mt-30">
-          Project
+          Projects
         </h2>
-        <div className="grid w-full min-h-[400px] lg:h-150 grid-cols-1 lg:grid-cols-3 gap-6 px-4 lg:pl-26">
+        <div className="grid w-full grid-cols-1 items-start lg:grid-cols-3 gap-6 px-4 lg:pl-26">
           <ProjectCard
           cardProject={{
             title: 'React Tower Defense Game',
-            description: 'A game made 100% using React/Next with typescript, with a tower defense game feature and accessebility features including keyboard and reduced motion',
+            description: 'A tower defense game built with React and TypeScript, with keyboard controls and reduced motion support',
             logo: '/tower_defense_preview.png',
-            tags: ['React', 'NextJS', 'Jest', 'Vercel', 'Tailwind CSS'],
-            projectLink: 'https://react-tower-defen-git-10449b-rafael-mesquitas-projects-f9d47783.vercel.app?_vercel_share=KNxCV3hb75unq7JYu0lHwoigtoyHt1LE',
+            tags: ['React', 'TypeScript', 'Vite', 'Zustand', 'Vitest', 'Tailwind CSS'],
+            projectLink: 'https://react-tower-defense-game.vercel.app',
             githubLink: 'https://github.com/RafaelNAIP/React-Tower-Defense-Game',
           }}
           />
@@ -60,7 +60,7 @@ export default function Home() {
             description: 'A modular B2B multi-tenant platform (admin panel, client portal and a shared Design System) built with Next.js App Router, React Server Components, secure Server Actions with Zod validation and WCAG 2.1 AA accessibility',
             logo: '/monorepo_preview.png',
             tags: ['Next.js', 'RSC', 'Server Actions', 'Zod', 'TypeScript', 'Multi-tenant'],
-            projectLink: 'https://monorepo-b2-b-multi-tenant-qqcee6gca.vercel.app/demo/auth?_vercel_share=JpVBEQOxByWUU8nv6ztVIYnbRwRNupDn',
+            projectLink: 'https://monorepo-b2-b-multi-tenant.vercel.app',
             githubLink: 'https://github.com/RafaelNAIP/Monorepo-B2B-Multi-Tenant',
           }}
           />

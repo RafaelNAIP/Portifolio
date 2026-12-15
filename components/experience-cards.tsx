@@ -6,7 +6,7 @@ export function ExperienceCards({ isFirstCard=true, experienceInfo }: { isFirstC
 
 
     return (
-        <div className='w-[90%] lg:w-[80%] min-h-[240px] lg:h-60 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 shadow-sm p-4 lg:p-8' style={{ marginTop: isFirstCard ? 20 : 0 }}>
+        <div className='w-[90%] lg:w-[80%] min-h-[240px] border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 shadow-sm p-4 lg:p-8' style={{ marginTop: isFirstCard ? 20 : 0 }}>
           <div className='flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-0'>
             <h3 className='text-lg lg:text-xl font-semibold text-gray-900 dark:text-white'>{title}</h3>
             <div className='rounded-md bg-[#e75e30] p-1 self-start lg:self-auto'>
