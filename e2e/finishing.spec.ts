@@ -23,3 +23,27 @@ for (const path of ["/", "/pt"]) {
     await expect(link).toHaveAccessibleName(new RegExp(`^${shown}\\b`));
   });
 }
+
+test("the browser tab shows the yellow pawn, in both icon files", async ({ page }) => {
+  await page.goto("/");
+  const icons = await page.locator('head link[rel="icon"]').evaluateAll((nodes) =>
+    nodes.map((n) => (n as HTMLLinkElement).href),
+  );
+  const paths = icons.map((href) => new URL(href).pathname).sort();
+  expect(paths).toEqual(["/favicon.ico", "/icon.svg"]);
+
+  for (const src of icons) {
+    const colours = await page.evaluate(async (url) => {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 32;
+      const context = canvas.getContext("2d")!;
+      context.drawImage(image, 0, 0, 32, 32);
+      const at = (x: number, y: number) => Array.from(context.getImageData(x, y, 1, 1).data);
+      return { head: at(16, 9), background: at(4, 16) };
+    }, src);
+    expect(colours, src).toEqual({ head: [255, 201, 60, 255], background: [29, 20, 64, 255] });
+  }
+});
