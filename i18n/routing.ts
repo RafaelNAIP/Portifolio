@@ -7,4 +7,6 @@ export const routing = defineRouting({
   // English at /, Portuguese at /pt. No automatic redirect by browser language.
   localePrefix: "as-needed",
   localeDetection: false,
+  // The page <head> declares the language alternates; a second set in the Link header would disagree with it.
+  alternateLinks: false,
 });
