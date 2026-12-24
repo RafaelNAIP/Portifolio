@@ -29,8 +29,18 @@ export function formatThousands(locale: Locale, n: number) {
   return locale === "pt" ? `${v} mil` : `${v}k`;
 }
 
-/** 0.046 -> "$0.046" (en) or "US$ 0,046" (pt). */
+/** 0.964 -> "96.4%" (en) or "96,4%" (pt). */
+export function formatPercent(locale: Locale, ratio: number) {
+  return `${(ratio * 100).toLocaleString(intl[locale], { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+}
+
+/** 1.8 -> "1.8 s" (en) or "1,8 s" (pt). */
+export function formatSeconds(locale: Locale, n: number) {
+  return `${n.toLocaleString(intl[locale], { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`;
+}
+
+/** 0.0064 -> "$0.0064" (en) or "US$ 0,0064" (pt). */
 export function formatUsd(locale: Locale, n: number) {
-  const v = n.toLocaleString(intl[locale], { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const v = n.toLocaleString(intl[locale], { minimumFractionDigits: 3, maximumFractionDigits: 4 });
   return locale === "pt" ? `US$ ${v}` : `$${v}`;
 }

@@ -1,5 +1,5 @@
 import { caseStudy, projects } from "@/content/data";
-import { formatThousands, formatUsd } from "@/content";
+import { formatPercent, formatSeconds, formatThousands, formatUsd } from "@/content";
 import type { Content, Locale } from "@/content/types";
 import { ChatReply } from "./chat-reply";
 import { ProjectLinks } from "./project-links";
@@ -31,6 +31,10 @@ function CompareTable({ locale, content }: { locale: Locale; content: Content })
   const cut = Math.round((1 - evals.rag.tokens / evals.fullContext.tokens) * 100);
   const ragShare = `${(evals.rag.tokens / evals.fullContext.tokens) * 100}%`;
   const num = "px-3 py-4 align-top font-display text-xl text-ink";
+  const plainRows = [
+    [compare.costCold, formatUsd(locale, evals.fullContext.coldUsd), formatUsd(locale, evals.rag.coldUsd)],
+    [compare.time, formatSeconds(locale, evals.fullContext.medianSeconds), formatSeconds(locale, evals.rag.medianSeconds)],
+  ];
   return (
     <div>
       <h3 className="text-xl text-ink">{compare.heading}</h3>
@@ -73,20 +77,24 @@ function CompareTable({ locale, content }: { locale: Locale; content: Content })
             <th scope="row" className="px-3 py-4 align-top text-base font-normal text-muted">
               {compare.correct}
             </th>
-            <td className={num}>
-              {evals.fullContext.correct}/{evals.questions}
-            </td>
-            <td className={num}>
-              {evals.rag.correct}/{evals.questions}
-            </td>
+            {[evals.fullContext, evals.rag].map(({ rounds, passed, total }) => (
+              <td key={rounds} className={num}>
+                {formatPercent(locale, passed / total)}{" "}
+                <span className="text-base text-muted">
+                  {passed}/{total}
+                </span>
+              </td>
+            ))}
           </tr>
-          <tr>
-            <th scope="row" className="px-3 py-4 align-top text-base font-normal text-muted">
-              {compare.cost}
-            </th>
-            <td className={num}>{formatUsd(locale, evals.fullContext.costUsd)}</td>
-            <td className={num}>{formatUsd(locale, evals.rag.costUsd)}</td>
-          </tr>
+          {plainRows.map(([label, fullManual, rag]) => (
+            <tr key={label} className="border-b border-line last:border-b-0">
+              <th scope="row" className="px-3 py-4 align-top text-base font-normal text-muted">
+                {label}
+              </th>
+              <td className={num}>{fullManual}</td>
+              <td className={num}>{rag}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

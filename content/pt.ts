@@ -27,7 +27,7 @@ export const pt: Content = {
   caseStudy: {
     tagline: "Um chatbot de manuais que mostra de onde vem cada resposta",
     ragStatus:
-      "O modo RAG foi construído e avaliado, mas não está ligado no site: o site usa o manual inteiro.",
+      "O RAG está no ar desde dezembro de 2026, só na primeira pergunta sobre o manual mais longo. As outras perguntas usam o manual inteiro.",
     chat: {
       caption: "Conversa de exemplo",
       game: "Jogo de exemplo, manual fictício",
@@ -39,17 +39,18 @@ export const pt: Content = {
     },
     compare: {
       heading: "Manual inteiro ou RAG?",
-      caption: "Medido em 44 perguntas sobre um manual real, com o Claude Haiku 5.5.",
+      caption: "Medido em 83 perguntas sobre um manual real, com o Claude Haiku 5.5: 4 rodadas com RAG e 3 com o manual inteiro.",
       fullManual: "Manual inteiro",
       metric: "Medida",
       tokens: "Tokens de entrada por pergunta",
-      correct: "Verificações aprovadas",
-      cost: "Custo das 44 perguntas, com cache quente",
+      correct: "Respostas certas",
+      costCold: "Custo por pergunta, cache frio (calculado)",
+      time: "Tempo mediano",
       about: "cerca de",
       conclusion:
-        "O RAG gastou 83% menos tokens e, mesmo assim, o manual inteiro continuou como padrão: o RAG ainda não passou no gabarito em duas rodadas seguidas. Nas duas últimas ele fez 43 de 44, uma rodada aprovada e outra reprovada, contra 44 de 44 do manual inteiro.",
+        "O RAG gastou 82% menos tokens e custa cerca de 80% menos com o cache frio, o que é comum num site com pouco tráfego. Com o cache quente o manual inteiro sai mais barato (US$ 0,0008 contra US$ 0,001 por pergunta), e ele responde mais rápido. A diferença de acerto é pequena e pode ser sorte. Por isso, o RAG só está ligado onde compensa.",
       failures:
-        "A única falha de cada uma dessas rodadas foi de redação: a resposta falou em “trechos” para a pessoa. Nenhuma inventou regra.",
+        "O RAG ficou desligado até passar no gabarito em duas rodadas seguidas. Nas conversas, a falta de contexto às vezes fazia o bot voltar atrás de uma resposta certa. Por isso, da segunda pergunta em diante ele lê o manual inteiro.",
     },
   },
   projects: {
@@ -61,7 +62,7 @@ export const pt: Content = {
     items: {
       easyboardgame: {
         description:
-          "Um chatbot open source que responde dúvidas sobre regras de jogos de tabuleiro usando apenas o manual oficial, e mostra a seção e a página para você conferir. Feito com testes primeiro em Next.js e na API do Claude, com prompt caching, modelo de chave própria (bring-your-own-key), avaliações automáticas das respostas e interface em português e inglês.",
+          "Um chatbot open source que responde dúvidas sobre regras de jogos de tabuleiro usando apenas o manual oficial, e mostra a seção e a página para você conferir. Feito com testes primeiro em Next.js e na API do Claude, com prompt caching, teste grátis ou chave própria, avaliações automáticas das respostas e interface em português e inglês.",
       },
       monorepo: {
         description:

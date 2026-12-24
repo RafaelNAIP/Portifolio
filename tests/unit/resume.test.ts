@@ -86,8 +86,9 @@ describe.each(locales)("resume PDF (%s)", (locale) => {
     has(c.projects.buildingLabel);
   });
 
-  it("does not suggest that RAG is on in the published EasyBoardGame", () => {
+  it("says where RAG is on in the published EasyBoardGame", () => {
     has(c.caseStudy.ragStatus);
+    expect(pdf.text.replace(/\s+/g, " ")).not.toMatch(/not turned on|não está ligad/i);
   });
 
   it("has summary, skills and education", () => {

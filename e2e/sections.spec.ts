@@ -73,16 +73,16 @@ test.describe("EasyBoardGame case study", () => {
     await expect(table.getByRole("columnheader", { name: "Full manual" })).toHaveCount(1);
     await expect(table.getByRole("columnheader", { name: "RAG", exact: true })).toHaveCount(1);
     const text = (await table.innerText()).replace(/\s+/g, " ");
-    expect(text).toContain("48.8k");
-    expect(text).toContain("8.1k");
-    expect(text).toContain("44/44");
-    expect(text).toContain("43/44");
-    expect(text).not.toMatch(/38\/44|86%/);
-    await expect(s).toContainText("83%");
+    expect(text).toMatch(/50k about 9k \(−82%\)/);
+    expect(text).toMatch(/95\.6% 238\/249 96\.4% 320\/332/);
+    expect(text).toMatch(/calculated\) \$0\.0064 \$0\.0012/);
+    await expect(s).toContainText("$0.0008 against $0.001");
+    expect(text).toMatch(/1\.8 s 3\.4 s/);
+    expect(text).not.toMatch(/38\/44|86%|4[34]\/44/);
+    await expect(s).toContainText("82%");
     await expect(s).toContainText(/two rounds in a row/i);
-    await expect(s).toContainText(/built and evaluated/i);
-    await expect(s).toContainText(/not turned on/i);
-    await expect(s).toContainText(/none invented a rule/i);
+    await expect(s).toContainText(/live since December 2026/i);
+    await expect(s).not.toContainText(/not turned on/i);
   });
 
   test("pt: same case study", async ({ page }) => {
@@ -92,13 +92,15 @@ test.describe("EasyBoardGame case study", () => {
     await expect(chat).toContainText("Posso comprar cartas e jogar uma carta no mesmo turno?");
     await expect(chat.locator("[data-source]")).toHaveText("§3 · p. 3");
     const text = (await s.getByRole("table").innerText()).replace(/\s+/g, " ");
-    expect(text).toContain("48,8 mil");
-    expect(text).toContain("8,1 mil");
-    expect(text).toContain("44/44");
-    expect(text).toContain("43/44");
-    await expect(s).toContainText("83%");
+    expect(text).toMatch(/50 mil cerca de 9 mil \(−82%\)/);
+    expect(text).toMatch(/95,6% 238\/249 96,4% 320\/332/);
+    expect(text).toMatch(/calculado\) US\$ 0,0064 US\$ 0,0012/);
+    await expect(s).toContainText("US$ 0,0008 contra US$ 0,001");
+    expect(text).toMatch(/1,8 s 3,4 s/);
+    await expect(s).toContainText("82%");
     await expect(s).toContainText(/duas rodadas seguidas/i);
-    await expect(s).toContainText(/não está ligad/i);
+    await expect(s).toContainText(/no ar desde dezembro de 2026/i);
+    await expect(s).not.toContainText(/não está ligad/i);
   });
 
   test("links to the live site and to the code, as real anchors", async ({ page }) => {

@@ -27,7 +27,7 @@ export const en: Content = {
   caseStudy: {
     tagline: "A rulebook chatbot that shows where each answer comes from",
     ragStatus:
-      "The RAG mode was built and evaluated, but it is not turned on in the live site: the live site uses the full manual.",
+      "RAG has been live since December 2026, only for the first question about the longest rulebook. All other questions use the full manual.",
     chat: {
       caption: "Example conversation",
       game: "Example game, fictional rulebook",
@@ -39,17 +39,18 @@ export const en: Content = {
     },
     compare: {
       heading: "Full manual or RAG?",
-      caption: "Measured on 44 questions about one real rulebook, with Claude Haiku 5.5.",
+      caption: "Measured on 83 questions about one real rulebook, with Claude Haiku 5.5: 4 rounds with RAG and 3 with the full manual.",
       fullManual: "Full manual",
       metric: "Measure",
       tokens: "Input tokens per question",
-      correct: "Checks passed",
-      cost: "Cost of the 44 questions, warm cache",
+      correct: "Correct answers",
+      costCold: "Cost per question, cold cache (calculated)",
+      time: "Median time",
       about: "about",
       conclusion:
-        "The RAG used 83% fewer tokens, and the full manual stayed the default anyway: the RAG has not yet passed the answer checks in two rounds in a row. In the last two it got 43 of 44, one round passing and one failing, against 44 of 44 for the full manual.",
+        "RAG used 82% fewer tokens and costs about 80% less when the cache is cold, which is common on a site with little traffic. With a warm cache the full manual is cheaper ($0.0008 against $0.001 per question), and it answers faster. The gap in correct answers is small and could be luck. So RAG is on only where it pays off.",
       failures:
-        "The only failure in each of those rounds was wording: the answer mentioned “excerpts” to the user. None invented a rule.",
+        "RAG stayed off until it passed the checks in two rounds in a row. In follow-up questions, missing context sometimes made the bot take back a correct answer, so from the second question on it reads the full manual.",
     },
   },
   projects: {
@@ -61,7 +62,7 @@ export const en: Content = {
     items: {
       easyboardgame: {
         description:
-          "An open-source chatbot that answers board game rule questions using only the official rulebook, and shows the section and page so you can check. Built test-first with Next.js and the Claude API, with prompt caching, a bring-your-own-key model, automated answer evals and a Portuguese/English interface.",
+          "An open-source chatbot that answers board game rule questions using only the official rulebook, and shows the section and page so you can check. Built test-first with Next.js and the Claude API, with prompt caching, a free trial or your own API key, automated answer evals and a Portuguese/English interface.",
       },
       monorepo: {
         description:
