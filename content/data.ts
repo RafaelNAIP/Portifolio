@@ -110,19 +110,18 @@ export const placeNames: Record<string, string> = {
 
 /**
  * EasyBoardGame case study.
- * Numbers: docs/RESULTADOS.md and docs/decisions/rag-vs-full-context.md of the EasyBoardGame
- * repository (Fase R, 6: Siege, 44 questions, Haiku 5.5). Full manual: 48.8k input tokens per
- * question, 44/44, US$ 0.046 for the 44 questions. RAG: the last two rounds (item 6 of the
- * closing of Fase R) got 43/44 each, about 8.1k input tokens (average, -83%), US$ 0.045; one of
- * the two rounds passed the answer sheet, the other did not, so no two passing rounds in a row yet.
+ * Numbers: docs/decisions/rag-vs-full-context.md of the EasyBoardGame repository (2026-12-23,
+ * 6: Siege, the 83 standalone questions, Haiku 5.5, same prompt and same grader). Full manual:
+ * 3 rounds. RAG: 4 rounds. Tokens and costs are per question. The cold cache cost is calculated
+ * from the prices and the measured tokens; everything else was measured.
  * The chat is a real rule of the example game (manuais/exemplo/clean.md, "3. Turno", p. 3).
  */
 export const caseStudy = {
   chat: { section: "3", page: 3 },
   evals: {
-    questions: 44,
-    fullContext: { tokens: 48_800, correct: 44, costUsd: 0.046 },
-    rag: { tokens: 8_100, correct: 43, costUsd: 0.045 },
+    questions: 83,
+    fullContext: { rounds: 3, tokens: 50_016, passed: 238, total: 249, coldUsd: 0.0064, warmUsd: 0.0008, medianSeconds: 1.8 },
+    rag: { rounds: 4, tokens: 8_965, passed: 320, total: 332, coldUsd: 0.0012, warmUsd: 0.001, medianSeconds: 3.4 },
   },
 } as const;
 

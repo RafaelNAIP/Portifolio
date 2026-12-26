@@ -85,7 +85,8 @@ export interface Content {
       metric: string;
       tokens: string;
       correct: string;
-      cost: string;
+      costCold: string;
+      time: string;
       about: string;
       conclusion: string;
       failures: string;

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { en } from "@/content/en";
 import { pt } from "@/content/pt";
 import * as data from "@/content/data";
-import { formatThousands, formatUsd } from "@/content";
+import { formatPercent, formatSeconds, formatThousands, formatUsd } from "@/content";
 
 const { experience, projects, links } = data;
 // Everything below is checked loosely typed on purpose: the tests describe the
@@ -184,31 +184,63 @@ describe("projects", () => {
 });
 
 describe("EasyBoardGame case study", () => {
-  it("numbers match docs/decisions/rag-vs-full-context.md (Fase R, item 6: last two rounds)", () => {
+  it("numbers match docs/decisions/rag-vs-full-context.md (final decision, 2026-12-23)", () => {
     expect(D.caseStudy.evals).toEqual({
-      questions: 44,
-      fullContext: { tokens: 48_800, correct: 44, costUsd: 0.046 },
-      rag: { tokens: 8_100, correct: 43, costUsd: 0.045 },
+      questions: 83,
+      fullContext: { rounds: 3, tokens: 50_016, passed: 238, total: 249, coldUsd: 0.0064, warmUsd: 0.0008, medianSeconds: 1.8 },
+      rag: { rounds: 4, tokens: 8_965, passed: 320, total: 332, coldUsd: 0.0012, warmUsd: 0.001, medianSeconds: 3.4 },
     });
   });
 
-  it("does not carry the old numbers (38/44, -86%, 7k tokens, US$ 0.036)", () => {
+  it("the totals are the questions times the rounds", () => {
+    const { questions, fullContext, rag } = D.caseStudy.evals;
+    expect(fullContext.total).toBe(questions * fullContext.rounds);
+    expect(rag.total).toBe(questions * rag.rounds);
+  });
+
+  it("does not carry the numbers of the earlier rounds", () => {
     const text = JSON.stringify([E.caseStudy, P.caseStudy, D.caseStudy]);
     expect(text).not.toMatch(/86%|38 (of|das)|\b38\b|7_?000|0\.036/);
+    expect(text).not.toMatch(/83%|\b4[34] (of|de)\b|\b44\b|48_?800|8_?100|0\.04[56]/);
   });
 
-  it("the token cut is 83%, from the same numbers", () => {
+  it("the caption says how much was measured, in both languages", () => {
+    for (const { compare } of [E.caseStudy, P.caseStudy]) {
+      expect(compare.caption).toMatch(/\b83 (questions|perguntas)\b/);
+      expect(compare.caption).toMatch(/\b4 (rounds|rodadas)\b.*\b3\b/);
+    }
+  });
+
+  it("the token cut is 82% and the cold cache saving about 80%, from the same numbers", () => {
     const { fullContext, rag } = D.caseStudy.evals;
-    expect(Math.round((1 - rag.tokens / fullContext.tokens) * 100)).toBe(83);
-    expect(E.caseStudy.compare.conclusion).toMatch(/83%/);
-    expect(P.caseStudy.compare.conclusion).toMatch(/83%/);
+    expect(Math.round((1 - rag.tokens / fullContext.tokens) * 100)).toBe(82);
+    expect(Math.round((1 - rag.coldUsd / fullContext.coldUsd) * 10) * 10).toBe(80);
+    for (const { compare } of [E.caseStudy, P.caseStudy]) {
+      expect(compare.conclusion).toMatch(/82%/);
+      expect(compare.conclusion).toMatch(/80%/);
+    }
   });
 
-  it("the conclusion gives the right reason: no two passing rounds in a row (not 'must hit 44/44')", () => {
-    expect(E.caseStudy.compare.conclusion).toMatch(/two rounds in a row/i);
-    expect(P.caseStudy.compare.conclusion).toMatch(/duas rodadas seguidas/i);
-    expect(E.caseStudy.compare.conclusion).not.toMatch(/passes all of them|all 44|44 of 44 to/i);
-    expect(P.caseStudy.compare.conclusion).not.toMatch(/passar em todas/i);
+  it("the conclusion also says where the full manual wins, and does not claim better answers", () => {
+    expect(E.caseStudy.compare.conclusion).toMatch(/warm cache.*full manual is cheaper/i);
+    expect(E.caseStudy.compare.conclusion).toMatch(/faster/i);
+    expect(E.caseStudy.compare.conclusion).toMatch(/could be luck/i);
+    expect(P.caseStudy.compare.conclusion).toMatch(/cache quente.*manual inteiro sai mais barato/i);
+    expect(P.caseStudy.compare.conclusion).toMatch(/mais rápido/i);
+    expect(P.caseStudy.compare.conclusion).toMatch(/pode ser sorte/i);
+  });
+
+  it("the conclusion gives the warm cache cost of both modes, from the same numbers", () => {
+    const { fullContext, rag } = D.caseStudy.evals;
+    for (const [locale, { compare }] of [["en", E.caseStudy], ["pt", P.caseStudy]] as const) {
+      expect(compare.conclusion).toContain(formatUsd(locale, fullContext.warmUsd));
+      expect(compare.conclusion).toContain(formatUsd(locale, rag.warmUsd));
+    }
+  });
+
+  it("says the cold cache cost is calculated, not measured", () => {
+    expect(E.caseStudy.compare.costCold).toMatch(/calculated/i);
+    expect(P.caseStudy.compare.costCold).toMatch(/calculado/i);
   });
 
   it("formats numbers per language", () => {
@@ -220,6 +252,14 @@ describe("EasyBoardGame case study", () => {
     expect(formatUsd("pt", 0.045)).toBe("US$ 0,045");
     expect(formatUsd("en", 0.046)).toBe("$0.046");
     expect(formatUsd("pt", 0.046)).toBe("US$ 0,046");
+    expect(formatThousands("en", 50_016)).toBe("50k");
+    expect(formatThousands("pt", 8_965)).toBe("9 mil");
+    expect(formatUsd("en", 0.0064)).toBe("$0.0064");
+    expect(formatUsd("pt", 0.0012)).toBe("US$ 0,0012");
+    expect(formatPercent("en", 320 / 332)).toBe("96.4%");
+    expect(formatPercent("pt", 238 / 249)).toBe("95,6%");
+    expect(formatSeconds("en", 1.8)).toBe("1.8 s");
+    expect(formatSeconds("pt", 3.4)).toBe("3,4 s");
   });
 
   it("the example chat is a real rule from the example game, with the right section and page", () => {
@@ -233,20 +273,21 @@ describe("EasyBoardGame case study", () => {
     expect(P.caseStudy.chat.answer).toMatch(/exatamente uma ação/i);
   });
 
-  it("says clearly the RAG was built and evaluated but is not on the site", () => {
-    expect(E.caseStudy.ragStatus).toMatch(/built and evaluated/i);
-    expect(E.caseStudy.ragStatus).toMatch(/not turned on/i);
-    expect(P.caseStudy.ragStatus).toMatch(/construíd/i);
-    expect(P.caseStudy.ragStatus).toMatch(/avaliad/i);
-    expect(P.caseStudy.ragStatus).toMatch(/não está ligad/i);
+  it("says RAG is live, and only on the first question about the longest rulebook", () => {
+    expect(E.caseStudy.ragStatus).toMatch(/live since December 2026/i);
+    expect(E.caseStudy.ragStatus).toMatch(/only (for|on) the first question/i);
+    expect(E.caseStudy.ragStatus).toMatch(/full manual/i);
+    expect(P.caseStudy.ragStatus).toMatch(/no ar desde dezembro de 2026/i);
+    expect(P.caseStudy.ragStatus).toMatch(/só na primeira pergunta/i);
+    expect(P.caseStudy.ragStatus).toMatch(/manual inteiro/i);
+    expect(JSON.stringify([E.caseStudy, P.caseStudy])).not.toMatch(/not turned on|não está ligad/i);
   });
 
-  it("states that the only failure of each round was wording, not an invented rule", () => {
-    expect(E.caseStudy.compare.failures).toMatch(/only failure/i);
-    expect(E.caseStudy.compare.failures).toMatch(/none invented a rule/i);
-    expect(P.caseStudy.compare.failures).toMatch(/única falha/i);
-    expect(P.caseStudy.compare.failures).toMatch(/nenhuma inventou/i);
-    expect(E.caseStudy.compare.failures).not.toMatch(/All 6/);
+  it("tells what went wrong: RAG waited for two passing rounds, and takes back answers in conversations", () => {
+    expect(E.caseStudy.compare.failures).toMatch(/two rounds in a row/i);
+    expect(E.caseStudy.compare.failures).toMatch(/take back a correct answer/i);
+    expect(P.caseStudy.compare.failures).toMatch(/duas rodadas seguidas/i);
+    expect(P.caseStudy.compare.failures).toMatch(/voltar atrás de uma resposta certa/i);
   });
 });
 
